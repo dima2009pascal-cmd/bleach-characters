@@ -16,7 +16,7 @@ html, body {
   padding: 0;
   min-height: 100%;
 }
-
+ 
 body {
   background-color: #0b0e14;
   background-image: url("seretei.png");
@@ -26,7 +26,7 @@ body {
   background-repeat: no-repeat;
   font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
 }
-
+ 
 .page-title {
   text-align: center;
   padding-top: 30px;
@@ -41,7 +41,7 @@ body {
   color: transparent;
   text-shadow: 0 0 30px rgba(245, 197, 24, 0.35);
 }
-
+ 
 .ambient-glow {
   position: fixed;
   width: 500px;
@@ -54,7 +54,7 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-
+ 
 .petals {
   position: fixed;
   inset: 0;
@@ -62,7 +62,7 @@ body {
   overflow: hidden;
   z-index: 0;
 }
-
+ 
 .petal {
   position: absolute;
   top: -20px;
@@ -72,7 +72,7 @@ body {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-
+ 
 @keyframes fallPetal {
   0% {
     transform: translate(0, -10vh) rotate(0deg);
@@ -88,11 +88,11 @@ body {
     opacity: 0;
   }
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   .petals { display: none; }
 }
-
+ 
 .quote {
   text-align: center;
   margin: 40px auto 0;
@@ -120,7 +120,7 @@ body {
   opacity: 0.8;
   margin: 0;
 }
-
+ 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -136,7 +136,7 @@ body {
   position: relative;
   z-index: 1;
 }
-
+ 
 .toolbar-search {
   flex: 1 1 220px;
   padding: 10px 14px;
@@ -149,7 +149,7 @@ body {
   font-family: inherit;
 }
 .toolbar-search::placeholder { color: rgba(150, 150, 150, 0.8); }
-
+ 
 .toolbar-select {
   padding: 10px 14px;
   border-radius: 10px;
@@ -161,7 +161,7 @@ body {
   font-family: inherit;
 }
 .toolbar-select option { color: #111; }
-
+ 
 .filters {
   flex: 1 1 100%;
   display: flex;
@@ -169,7 +169,7 @@ body {
   justify-content: center;
   gap: 10px;
 }
-
+ 
 .filter-btn {
   padding: 8px 16px;
   border-radius: 999px;
@@ -181,19 +181,19 @@ body {
   font-family: inherit;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-
+ 
 .filter-btn.active {
   background: rgba(245, 197, 24, 0.18);
   border-color: #f5c518;
   color: #f5c518;
 }
-
+ 
 @media (hover: hover) {
   .filter-btn:hover {
     background: rgba(245, 197, 24, 0.12);
   }
 }
-
+ 
 .no-results {
   text-align: center;
   color: whitesmoke;
@@ -203,7 +203,7 @@ body {
   z-index: 1;
   font-size: 16px;
 }
-
+ 
 .container {
   display: flex;
   flex-wrap: wrap;
@@ -214,7 +214,7 @@ body {
   z-index: 1;
   align-items: flex-start;
 }
-
+ 
 .profile {
   width: 300px;
   height: 780px;
@@ -232,11 +232,11 @@ body {
     border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
-
+ 
 .profile.hidden {
   display: none;
 }
-
+ 
 .card-inner {
   position: relative;
   width: 100%;
@@ -245,11 +245,11 @@ body {
   transition: transform 0.6s ease;
   transform-style: preserve-3d;
 }
-
+ 
 .profile.flipped .card-inner {
   transform: rotateY(180deg);
 }
-
+ 
 .card-front, .card-back {
   position: absolute;
   inset: 0;
@@ -263,11 +263,11 @@ body {
   -webkit-backface-visibility: hidden;
   overflow-y: auto;
 }
-
+ 
 .card-back {
   transform: rotateY(180deg);
 }
-
+ 
 .flip-hint {
   align-self: center;
   display: inline-block;
@@ -282,21 +282,21 @@ body {
     linear-gradient(135deg, rgb(var(--c, 245, 197, 24)), #b8622e) border-box;
   box-shadow: 0 0 16px rgba(var(--c, 245, 197, 24), 0.35);
 }
-
+ 
 @keyframes popIn {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
-
+ 
 .profile h2 {
   font-size: 26px;
   margin: 0 0 20px;
   color: rgb(var(--c, 245, 197, 24));
   text-shadow: 0 0 17px rgb(var(--c, 245, 197, 24));
 }
-
+ 
 .profile img {
   width: 100%;
   height: 350px;
@@ -305,31 +305,31 @@ body {
   margin-bottom: 15px;
   transition: transform 0.4s ease;
 }
-
+ 
 .profile p {
   font-size: 14px;
   color: whitesmoke;
   text-align: left;
 }
-
+ 
 .profile h3 {
   margin-top: 20px;
   font-size: 16px;
 }
-
+ 
 .profile ul {
   text-align: left;
   padding-left: 22px;
   margin: 0;
 }
-
+ 
 .profile li {
   margin-bottom: 14px;
   line-height: 1.6;
   color: whitesmoke;
   flex: 1;
 }
-
+ 
 @media (hover: hover) {
   .profile:hover {
     border-color: rgba(120, 180, 255, 0.6);
@@ -338,16 +338,16 @@ body {
       0 0 20px rgba(120, 180, 255, 0.25);
     transform: translateY(-10px);
   }
-
+ 
   .profile:hover img {
     transform: scale(1.05);
   }
-
+ 
   .to-top:hover {
     background: rgba(245, 197, 24, 0.15);
   }
 }
-
+ 
 .to-top {
   position: fixed;
   bottom: 24px;
@@ -366,13 +366,13 @@ body {
   transition: opacity 0.3s ease, transform 0.3s ease;
   z-index: 2;
 }
-
+ 
 .to-top.visible {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
 }
-
+ 
 @media (max-width: 700px) {
   body { background-attachment: scroll; }
   .profile { width: 100%; max-width: 340px; }
@@ -381,16 +381,16 @@ body {
   .quote blockquote { font-size: 20px; }
   .toolbar { margin: 20px 16px 0; padding: 14px; }
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   .profile { animation: none; opacity: 1; transform: none; }
   .profile, .profile img, .card-inner, .to-top { transition: none; }
 }
-
+ 
 .profile li:last-child {
   margin-bottom: 0;
 }
-
+ 
 .not-found {
   min-height: 100vh;
   display: flex;
@@ -404,21 +404,21 @@ body {
   z-index: 1;
   box-sizing: border-box;
 }
-
+ 
 .not-found h1 {
   font-size: 96px;
   margin: 0;
   color: #f5c518;
   text-shadow: 0 0 30px rgba(245, 197, 24, 0.4);
 }
-
+ 
 .not-found p {
   font-size: 18px;
   color: whitesmoke;
   max-width: 400px;
   margin: 16px 0 24px;
 }
-
+ 
 .not-found a {
   color: #f5c518;
   text-decoration: none;
@@ -427,7 +427,7 @@ body {
   padding: 10px 20px;
   transition: background 0.2s ease;
 }
-
+ 
 @media (hover: hover) {
   .not-found a:hover {
     background: rgba(245, 197, 24, 0.15);
@@ -436,7 +436,7 @@ body {
 </style>
 </head>
 <body>
-
+ 
 <div class="ambient-glow"></div>
 <h1 class="page-title">Персонажи Bleach</h1>
 <section class="quote">
@@ -445,7 +445,7 @@ body {
 <p>— Айзен</p>
 </div>
 </section>
-
+ 
 <section class="toolbar">
   <input type="text" id="searchInput" class="toolbar-search" placeholder="Поиск персонажа…" aria-label="Поиск персонажа">
   <select id="sortSelect" class="toolbar-select" aria-label="Сортировка">
@@ -464,7 +464,7 @@ body {
   </div>
 </section>
 <p class="no-results" id="noResults" hidden>Персонаж не найден 😢</p>
-
+ 
 <div class="container">
 <div class="profile" data-name="Рукия Кучики" data-faction="shinigami" style="--c: 173, 216, 230">
 <div class="card-inner"><div class="card-front"><h2>Рукия Кучики</h2><img alt="Рукия Кучики" src="images/rukia.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Рукия Кучики - сложный и благородный персонаж, сочетающий скромность, элегантность и внутреннюю силу. Она сдержанная, сильная и дисциплинированная, но порой бывает весёлой и раздражительной.</p><h3>Факты о ней</h3><ul>
@@ -477,13 +477,13 @@ body {
 </ul></div></div></div>
 <div class="profile" data-name="Ичиго Куросаки" data-faction="shinigami" style="--c: 255, 165, 0">
 <div class="card-inner"><div class="card-front"><h2>Ичиго Куросаки</h2><img alt="Ичиго Куросаки" src="images/ichigo.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Ичиго Куросаки - главный герой. Он слегка вспыльчивый и упрямый, но когда его близким угрожает опасность, он никогда не останется в стороне и будет защищать их до последнего.</p><h3>Факты о нём</h3><ul>
-<li>Владеет занпакто «<strong>Зангецу</strong>», а также банкаем «<strong>Тэнса Зангецу</strong>» — оружие принимает облик его внутреннего пустого</li>
-<li>Получил силы шинигами в 15 лет, приняв их от Рукии Кучики ценой почти всех её собственных сил</li>
-<li>Объединяет в себе силы пустого, шинигами и квинси — редчайшее сочетание, которого больше ни у кого во вселенной нет</li>
-<li>Несмотря на грозный вид и вечно нахмуренные брови, обожает шоколад куда больше, чем готов признать вслух</li>
-<li>По одной из теорий — реинкарнация Кайена Шиба, погибшего лейтенанта, чью смерть Рукия так и не смогла себе простить</li>
-<li>Любит читать мангу и классику, например Шекспира — увлечение, которое почти никак не вяжется с репутацией драчуна</li>
-<li>«Ичиго» может переводиться как «клубника», «один» (истинный путь) или обозначать «защитник» — отец специально выбрал имя с двойным смыслом</li>
+<li>Объединяет в себе силы шинигами, пустого, квинси и фулбрингера</li>
+<li>Его занпакто — «<strong>Зангецу</strong>»; в истинном облике это два клинка разной длины</li>
+<li>Фирменная атака — «<strong>Гэцуга Тэнсё</strong>»: мощная волна духовной энергии, срывающаяся с клинка</li>
+<li>Банкай «<strong>Тэнса Зангецу</strong>» превращает меч в чёрный клинок и резко увеличивает скорость Ичиго</li>
+<li>Может надевать маску пустого, которая на время сильно повышает его силу и скорость</li>
+<li>«<strong>Мугецу</strong>» — последняя форма Гэцуги, которой он победил Айзена ценой своих сил шинигами</li>
+<li>Обладает огромной духовной силой, которую в начале истории почти не умел сдерживать</li>
 </ul></div></div></div>
 <div class="profile" data-name="Орихимэ Иноуэ" data-faction="human" style="--c: 255, 127, 80">
 <div class="card-inner"><div class="card-front"><h2>Орихимэ Иноуэ</h2><img alt="Орихимэ Иноуэ" src="images/orihime.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Орихимэ Иноуэ - легкомысленная девушка. Добрая, оптимистичная, независимая и заботливая, с очень развитым воображением.</p><h3>Факты о ней</h3><ul>
@@ -601,7 +601,6 @@ body {
 <li>В той засаде ей раскололи маску и высосали большую часть сил — из-за этого она превратилась в ребёнка и потеряла всю память</li>
 <li>Пеше и Дондочакка, её бывшие подчинённые, с тех пор притворяются её старшими братьями, чтобы защищать её в облике ребёнка</li>
 <li>Полное освобождение называется «<strong>Гамуза</strong>» — возвращает ей взрослую форму, память и полную силу</li>
-<li>В отличие от большинства эспады, дралась только по весомой причине — бессмысленную жестокость Нноитры считала звериной, а не воинской</li>
 </ul></div></div></div>
 <div class="profile" data-name="Тоширо Хицугая" data-faction="shinigami" style="--c: 100, 190, 255">
 <div class="card-inner"><div class="card-front"><h2>Тоширо Хицугая</h2><img alt="Тоширо Хицугая" src="images/toshiro.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Тоширо Хицугая - серьёзный, собранный и вспыльчивый капитан, который выглядит как ребёнок, но держится строже многих взрослых. Он требователен к себе и подчинённым, а за холодностью скрывает заботу о близких.</p><h3>Факты о нём</h3><ul>
@@ -669,7 +668,6 @@ body {
 <div class="profile" data-name="Улькиорра Сифер" data-faction="arrancar" style="--c: 0, 230, 118">
 <div class="card-inner"><div class="card-front"><h2>Улькиорра Сифер</h2><img alt="Улькиорра Сифер" src="images/ulquiorra.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Улькиорра Сифер - холодный, молчаливый и абсолютно безэмоциональный арранкар, который говорит ровным голосом и почти никогда не меняется в лице. Он предан Айзену и воспринимает всё вокруг с равнодушием, а единственное, чего он не понимает, это человеческое сердце.</p><h3>Факты о нём</h3><ul>
 <li>Четвёртая Эспада (Куатро) в армии Айзена — один из самых преданных ему арранкаров</li>
-<li>Выделяется бледной кожей, чёрными волосами, остатком маски на голове и зелёными полосами-«слезами» под глазами</li>
 <li>Его занпакто — «<strong>Мурсьелаго</strong>» («Летучая мышь»): при высвобождении у Улькиорры вырастают чёрные крылья и появляется рогатый шлем, он становится очень быстрым и может создавать копья из серо — «Ланса дель Релампаго»</li>
 <li>Владеет «<strong>Серо Оскурас</strong>» — чёрным серо, которое считается, возможно, сильнейшей разновидностью серо</li>
 <li>Единственный известный арранкар, который достиг второго этапа высвобождения, «Сегунда Этапа»: о нём не знали ни Айзен, ни остальные Эспады</li>
@@ -683,8 +681,16 @@ body {
 <li>Чтобы избавиться от одиночества, разделил собственную душу надвое — так появилась Лилинетт Джинджербак, его вторая половина и вечная спутница</li>
 <li>Его занпакто — «<strong>Лос Лобос</strong>» («Волки»): при высвобождении Старрк берёт два пистолета, а Лилинетт становится частью оружия</li>
 <li>Фирменная техника — «<strong>Cero Metralleta</strong>»: он выпускает очередь из множества серо подряд, словно из пулемёта</li>
-<li>Постоянно спит и зевает, даже в разгар боя, и не любит сражаться, потому что каждая схватка заканчивается чьей-то смертью, а он этого не хочет</li>
 <li>В Каракуре сражался с капитанами Шунсуем Кераку и Дзюсиро Укитакэ</li>
+</ul></div></div></div>
+<div class="profile" data-name="Барраган Луизенбарн" data-faction="arrancar" style="--c: 170, 150, 190">
+<div class="card-inner"><div class="card-front"><h2>Барраган Луизенбарн</h2><img alt="Барраган Луизенбарн" src="images/barragan.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Барраган Луизенбарн - надменный, властный и вспыльчивый арранкар, бывший король Уэко Мундо. Он считает себя владыкой, перед которым всё рано или поздно обращается в прах, служит Айзену против воли и мечтает ему отомстить.</p><h3>Факты о нём</h3><ul>
+<li>Вторая Эспада (Сегунда) в армии Айзена</li>
+<li>До прихода Айзена правил Уэко Мундо и называл себя его королём</li>
+<li>Олицетворяет аспект смерти — старость: всё, что попадает под его силу, стремительно стареет и разрушается</li>
+<li>Его занпакто — «<strong>Арроганте</strong>» («Высокомерный»): при высвобождении Барраган превращается в скелет с короной, одетый в чёрную мантию</li>
+<li>Самая опасная техника — «<strong>Респира</strong>»: тёмное дыхание смерти, от которого гниёт и рассыпается всё, чего оно коснётся</li>
+<li>В Каракуре бился с Сой-Фон, а погиб, когда Хачиген Ушода переместил часть Респиры внутрь его тела; в последний миг Барраган метнул топор в Айзена</li>
 </ul></div></div></div>
 <div class="profile" data-name="Сзаэль Апорро Гранц" data-faction="arrancar" style="--c: 255, 105, 180">
 <div class="card-inner"><div class="card-front"><h2>Сзаэль Апорро</h2><img alt="Сзаэль Апорро Гранц" src="images/szayel.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Сзаэль Апорро Гранц - утончённый, изощрённый и крайне самовлюблённый учёный среди арранкаров. Он считает себя воплощением красоты и гениальности, с презрением относится к «грубой» силе и обожает ставить эксперименты на живых противниках.</p><h3>Факты о нём</h3><ul>
@@ -716,18 +722,18 @@ body {
 </ul></div></div></div>
 </div>
 <button aria-label="Наверх" class="to-top" id="toTop" type="button">↑</button>
-
+ 
 <script>
 const cards = Array.from(document.querySelectorAll('.profile'));
 const defaultOrder = cards.slice();
 const container = document.querySelector('.container');
-
+ 
 cards.forEach(card => {
   card.addEventListener('click', () => {
     card.classList.toggle('flipped');
   });
 });
-
+ 
 const toTop = document.getElementById('toTop');
 window.addEventListener('scroll', () => {
   toTop.classList.toggle('visible', window.scrollY > 400);
@@ -736,11 +742,11 @@ toTop.addEventListener('click', () => {
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   window.scrollTo({ top: 0, behavior });
 });
-
+ 
 const searchInput = document.getElementById('searchInput');
 const noResults = document.getElementById('noResults');
 let activeFaction = 'all';
-
+ 
 function applyFilters() {
   const query = searchInput.value.trim().toLowerCase();
   let visibleCount = 0;
@@ -754,7 +760,7 @@ function applyFilters() {
   noResults.hidden = visibleCount !== 0;
 }
 searchInput.addEventListener('input', applyFilters);
-
+ 
 const filterButtons = document.querySelectorAll('.filter-btn');
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -763,7 +769,7 @@ filterButtons.forEach(btn => {
     applyFilters();
   });
 });
-
+ 
 const sortSelect = document.getElementById('sortSelect');
 sortSelect.addEventListener('change', () => {
   let sorted;
@@ -776,12 +782,12 @@ sortSelect.addEventListener('change', () => {
   }
   sorted.forEach(card => container.appendChild(card));
 });
-
+ 
 const petalsContainer = document.createElement('div');
 petalsContainer.className = 'petals';
 petalsContainer.setAttribute('aria-hidden', 'true');
 document.body.prepend(petalsContainer);
-
+ 
 const PETAL_COUNT = 28;
 for (let i = 0; i < PETAL_COUNT; i++) {
   const petal = document.createElement('span');
@@ -800,3 +806,4 @@ for (let i = 0; i < PETAL_COUNT; i++) {
 </script>
 </body>
 </html>
+ 
