@@ -245,9 +245,8 @@ button { cursor: pointer; }
     box-shadow: 0 0 0 2px rgb(var(--c)),
                 0 0 22px 4px rgba(var(--c), .75),
                 0 0 44px 8px rgba(var(--c), .35);
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.04);
+    transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
-  .card:hover .card-photo img { transform: scale(1.05); }
   .chip:hover[aria-pressed="false"], .action:hover { background: var(--wash); }
 }
 
