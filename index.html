@@ -238,7 +238,15 @@ button { cursor: pointer; }
 /* ===== Наведение мышкой ===== */
 @media (hover: hover) {
   .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(0, 0, 0, .35); }
-  .card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 rgb(var(--c)); }
+  .card { transition: transform .12s ease-out, box-shadow .25s, border-color .25s; }
+  .card:hover {
+    z-index: 1;
+    border-color: rgb(var(--c));
+    box-shadow: 0 0 0 2px rgb(var(--c)),
+                0 0 22px 4px rgba(var(--c), .75),
+                0 0 44px 8px rgba(var(--c), .35);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.04);
+  }
   .card:hover .card-photo img { transform: scale(1.05); }
   .chip:hover[aria-pressed="false"], .action:hover { background: var(--wash); }
 }
@@ -1096,6 +1104,23 @@ addEventListener('hashchange', openFromAddress);
 syncFavorites();
 update();
 openFromAddress();
+
+/* ---------- Наклон карточек за курсором ---------- */
+const TILT = 8; // сила наклона в градусах, можно менять
+cards.forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;  // от -0.5 (лево) до 0.5 (право)
+    const y = (event.clientY - box.top) / box.height - 0.5;  // от -0.5 (верх) до 0.5 (низ)
+    card.style.setProperty('--ry', `${x * TILT * 2}deg`);
+    card.style.setProperty('--rx', `${-y * TILT * 2}deg`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+  });
+});
 </script>
 </body>
 </html>
