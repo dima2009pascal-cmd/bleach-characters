@@ -79,17 +79,15 @@ button { cursor: pointer; }
 .btn-solid { background: #000; color: #fff; }
 
 .theme-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
+  flex: none;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 2px solid #000;
-  background: #fff;
-  color: #000;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
 .theme-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .theme-btn .sun, :root[data-theme="dark"] .theme-btn .moon { display: none; }
@@ -112,7 +110,8 @@ button { cursor: pointer; }
 .toolbar-row { display: flex; gap: 10px; }
 .search { flex: 1; min-width: 0; }
 .search, .toolbar select { padding: 10px 14px; border: 2px solid var(--line); border-radius: 0; background: var(--paper); font-size: 16px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+.chips { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 2px solid var(--line); background: transparent; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip-kanji { font: 800 1.1rem/1 var(--kanji); }
@@ -279,14 +278,9 @@ button { cursor: pointer; }
   *, *::before, *::after { transition: none !important; }
 }
 </style>
-</head>
-<body>
+</head><body>
 
 <header class="hero">
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Тёмная тема" title="Тёмная тема">
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
-  </button>
   <h1 class="hero-title">
     <span class="hero-mark">BLEACH</span>
     <span class="hero-sub">Персонажи и факты о них</span>
@@ -317,7 +311,13 @@ button { cursor: pointer; }
         <option value="za">Имя (Я-А)</option>
       </select>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
+    <div class="chips-row">
+      <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Тёмная тема" title="Тёмная тема">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      </button>
+    </div>
   </div>
   <div class="stage" id="stage">
   <svg class="slash" id="slash" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
@@ -361,9 +361,7 @@ button { cursor: pointer; }
   </div>
 </dialog>
 
-<button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
-
-<script>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button><script>
 // ================= НАСТРОЙКИ =================
 // Отсюда берутся картинки и ссылки, поэтому всё работает и на CodePen
 const SITE = "https://dima2009pascal-cmd.github.io/bleach-characters/";
@@ -551,8 +549,7 @@ const CHARACTERS = [
       "Банкай — «<strong>Рюмон Хозукимару</strong>», который он применяет в Каракуре против Эдрада Лионеса",
       "Одним из первых в Обществе душ сошёлся в бою с Ичиго — схватка началась как поединок ради удовольствия и закончилась взаимным уважением",
     ]
-  },
-  {
+  },  {
     id: "nel", name: "Нелл", faction: "arrancar", color: "60, 179, 113",
     focus: "50% 30%",
     about: "Нелл — в детском облике невероятно игривая, простодушная и добрая, полная противоположность большинству эспады. Во взрослой форме — благородная и рассудительная воительница, которая дерётся только по весомой причине, а не ради удовольствия от убийства.",
@@ -726,9 +723,7 @@ const CHARACTERS = [
       "Проиграв Комамуре, была убита и позже обращена в зомби своей же соратницей Гизелле",
     ]
   },
-];
-
-// ================= КОД САЙТА (менять не обязательно) =================
+];// ================= КОД САЙТА (менять не обязательно) =================
 const $ = (selector) => document.querySelector(selector);
 
 // Память браузера иногда недоступна (приватный режим), поэтому через try
