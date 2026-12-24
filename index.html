@@ -4,806 +4,989 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Персонажи Bleach</title>
-  <meta name="description" content="Карточки героев Bleach с описанием и фактами о каждом">
+<meta name="description" content="Карточки героев Bleach с описанием и фактами о каждом">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Персонажи Bleach">
 <meta property="og:description" content="Карточки героев Bleach с описанием и фактами о каждом">
 <meta property="og:image" content="https://dima2009pascal-cmd.github.io/bleach-characters/images/ichigo.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M32 6C26 14 20 20 22 30C23 36 28 40 32 40C36 40 41 36 42 30C44 20 38 14 32 6Z' fill='%234fc3f7' opacity='0.9'/%3E%3Cpath d='M32 14C29 19 26 24 27 30C28 34 30 36 32 36C34 36 36 34 37 30C38 24 35 19 32 14Z' fill='%231e88e5'/%3E%3Cellipse cx='32' cy='34' rx='13' ry='12' fill='%23f5f5f5'/%3E%3Crect x='24' y='42' width='16' height='7' rx='3' fill='%23f5f5f5'/%3E%3Ccircle cx='27' cy='32' r='4' fill='%230b0e14'/%3E%3Ccircle cx='37' cy='32' r='4' fill='%230b0e14'/%3E%3Cpath d='M32 36L29.5 41H34.5Z' fill='%230b0e14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE&display=swap">
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
+/* ===== Цвета и шрифты ===== */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --wash: #f1f2f4;
+  --mute: #5b5e66;
+  --line: #000000;
+  --focus: #1a74c4;
+  --display: 'Oswald', 'Arial Narrow', sans-serif;
+  --body: 'Golos Text', 'Segoe UI', sans-serif;
+  --kanji: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
 }
- 
-body {
-  background-color: #0b0e14;
-  background-image: url("seretei.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --ink: #ffffff;
+  --wash: #141417;
+  --mute: #a6a9b2;
+  --line: #45454d;
+  --focus: #6cc3ff;
+  color-scheme: dark;
 }
- 
-.page-title {
-  text-align: center;
-  padding-top: 30px;
-  margin: 0;
-  font-size: 32px;
-  letter-spacing: 4px;
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:root.locked { overflow: hidden; }
+
+/* ===== Первый экран ===== */
+.hero {
   position: relative;
-  z-index: 1;
-  background: linear-gradient(135deg, #ffffff 0%, #f5c518 55%, #b8622e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 30px rgba(245, 197, 24, 0.35);
-}
- 
-.ambient-glow {
-  position: fixed;
-  width: 500px;
-  height: 500px;
-  background: rgba(102, 180, 255, 0.12);
-  border-radius: 50%;
-  filter: blur(120px);
-  top: -100px;
-  left: -100px;
-  pointer-events: none;
-  z-index: 0;
-}
- 
-.petals {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
- 
-.petal {
-  position: absolute;
-  top: -20px;
-  background: linear-gradient(135deg, #ffd9e8, #ff9ec4);
-  border-radius: 0% 100% 0% 100%;
-  animation-name: fallPetal;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
- 
-@keyframes fallPetal {
-  0% {
-    transform: translate(0, -10vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% { opacity: 0.85; }
-  25% { transform: translate(20px, 25vh) rotate(90deg); }
-  50% { transform: translate(-15px, 50vh) rotate(180deg); }
-  75% { transform: translate(25px, 75vh) rotate(270deg); }
-  90% { opacity: 0.85; }
-  100% {
-    transform: translate(-10px, 110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
- 
-@media (prefers-reduced-motion: reduce) {
-  .petals { display: none; }
-}
- 
-.quote {
-  text-align: center;
-  margin: 40px auto 0;
-  padding: 0 20px;
-  position: relative;
-  z-index: 1;
-}
-.quote-box {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 40px;
-  background: rgba(0, 0, 0, 0.35);
-  border-left: 5px solid #f5c518;
-  border-radius: 15px;
-  backdrop-filter: blur(5px);
-  color: whitesmoke;
-}
-.quote blockquote {
-  font-size: 26px;
-  font-style: italic;
-  margin: 0 0 15px;
-}
-.quote p {
-  font-size: 18px;
-  opacity: 0.8;
-  margin: 0;
-}
- 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  max-width: 900px;
-  margin: 28px auto 0;
-  padding: 16px 20px;
-  background: rgba(20, 20, 20, 0.75);
-  border-radius: 16px;
-  backdrop-filter: blur(5px);
-  position: relative;
-  z-index: 1;
-}
- 
-.toolbar-search {
-  flex: 1 1 220px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 197, 24, 0.35);
-  background: rgba(0, 0, 0, 0.3);
-  color: whitesmoke;
-  font-size: 15px;
-  outline: none;
-  font-family: inherit;
-}
-.toolbar-search::placeholder { color: rgba(150, 150, 150, 0.8); }
- 
-.toolbar-select {
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 197, 24, 0.35);
-  background: rgba(0, 0, 0, 0.3);
-  color: whitesmoke;
-  font-size: 15px;
-  cursor: pointer;
-  font-family: inherit;
-}
-.toolbar-select option { color: #111; }
- 
-.filters {
-  flex: 1 1 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
- 
-.filter-btn {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 197, 24, 0.35);
-  background: rgba(0, 0, 0, 0.3);
-  color: whitesmoke;
-  font-size: 14px;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
- 
-.filter-btn.active {
-  background: rgba(245, 197, 24, 0.18);
-  border-color: #f5c518;
-  color: #f5c518;
-}
- 
-@media (hover: hover) {
-  .filter-btn:hover {
-    background: rgba(245, 197, 24, 0.12);
-  }
-}
- 
-.no-results {
-  text-align: center;
-  color: whitesmoke;
-  opacity: 0.7;
-  margin: 24px 0 0;
-  position: relative;
-  z-index: 1;
-  font-size: 16px;
-}
- 
-.container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 40px;
-  padding: 40px;
-  position: relative;
-  z-index: 1;
-  align-items: flex-start;
-}
- 
-.profile {
-  width: 300px;
-  height: 780px;
-  perspective: 1200px;
-  color: white;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(12px) scale(0.98);
-  animation: popIn 0.75s ease-out forwards;
-  position: relative;
-  border-radius: 18px;
-  border: 1px solid transparent;
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
- 
-.profile.hidden {
-  display: none;
-}
- 
-.card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  transition: transform 0.6s ease;
-  transform-style: preserve-3d;
-}
- 
-.profile.flipped .card-inner {
-  transform: rotateY(180deg);
-}
- 
-.card-front, .card-back {
-  position: absolute;
-  inset: 0;
+  min-height: min(86vh, 780px);
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  padding: 20px;
-  border-radius: 18px;
-  background: rgba(20, 20, 20, 0.9);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow-y: auto;
+  align-items: center;
+  padding: clamp(56px, 10vh, 112px) 20px 40px;
+  background: #9fd2f3 url("https://dima2009pascal-cmd.github.io/bleach-characters/seretei.png") center bottom / cover no-repeat;
+  border-bottom: 3px solid var(--line);
+  color: #000;
+  text-align: center;
 }
- 
-.card-back {
-  transform: rotateY(180deg);
+:root[data-theme="dark"] .hero {
+  background-color: #2b3866;
+  background-blend-mode: multiply;
+  color: #fff;
 }
- 
-.flip-hint {
-  align-self: center;
-  display: inline-block;
-  margin-top: 125px;
-  padding: 10px 22px;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  font-size: 23px;
-  color: rgb(var(--c, 245, 197, 24));
-  background:
-    linear-gradient(rgba(20, 20, 20, 0.9), rgba(20, 20, 20, 0.9)) padding-box,
-    linear-gradient(135deg, rgb(var(--c, 245, 197, 24)), #b8622e) border-box;
-  box-shadow: 0 0 16px rgba(var(--c, 245, 197, 24), 0.35);
-}
- 
-@keyframes popIn {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
- 
-.profile h2 {
-  font-size: 26px;
-  margin: 0 0 20px;
-  color: rgb(var(--c, 245, 197, 24));
-  text-shadow: 0 0 17px rgb(var(--c, 245, 197, 24));
-}
- 
-.profile img {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 15px;
-  margin-bottom: 15px;
-  transition: transform 0.4s ease;
-}
- 
-.profile p {
-  font-size: 14px;
-  color: whitesmoke;
-  text-align: left;
-}
- 
-.profile h3 {
-  margin-top: 20px;
-  font-size: 16px;
-}
- 
-.profile ul {
-  text-align: left;
-  padding-left: 22px;
-  margin: 0;
-}
- 
-.profile li {
-  margin-bottom: 14px;
-  line-height: 1.6;
-  color: whitesmoke;
-  flex: 1;
-}
- 
-@media (hover: hover) {
-  .profile:hover {
-    border-color: rgba(120, 180, 255, 0.6);
-    box-shadow:
-      0 10px 30px rgba(0, 0, 0, 0.5),
-      0 0 20px rgba(120, 180, 255, 0.25);
-    transform: translateY(-10px);
-  }
- 
-  .profile:hover img {
-    transform: scale(1.05);
-  }
- 
-  .to-top:hover {
-    background: rgba(245, 197, 24, 0.15);
-  }
-}
- 
-.to-top {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
+.hero-title { margin: 0; }
+.hero-mark { display: block; font: 700 clamp(5rem, 19vw, 14rem)/1 var(--display); letter-spacing: 0.02em; }
+.hero-sub { display: block; font: 500 clamp(1.05rem, 2.4vw, 1.5rem)/1.4 var(--body); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.btn { border: 2px solid #000; background: #fff; color: #000; padding: 11px 22px; font-weight: 700; transition: transform .15s, box-shadow .15s; }
+.btn-solid { background: #000; color: #fff; }
+
+.theme-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(245, 197, 24, 0.4);
-  background: rgba(20, 20, 20, 0.9);
-  color: #f5c518;
-  font-size: 20px;
-  cursor: pointer;
-  opacity: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+.theme-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme-btn .sun, :root[data-theme="dark"] .theme-btn .moon { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; }
+
+/* ===== Цитата ===== */
+.quote { margin: 0; padding: clamp(40px, 6vw, 72px) 24px; background: #000; color: #fff; text-align: center; }
+.quote blockquote { max-width: 820px; margin: 0 auto; font: 500 clamp(1.5rem, 3.6vw, 2.5rem)/1.35 var(--display); }
+.quote figcaption { margin-top: 14px; color: #a6a9b2; }
+
+/* ===== Панель поиска и фильтров ===== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 14px max(24px, calc((100% - 1200px) / 2));
+  background: var(--paper);
+  border-bottom: 2px solid var(--line);
+}
+.toolbar-row { display: flex; gap: 10px; }
+.search { flex: 1; min-width: 0; }
+.search, .toolbar select { padding: 10px 14px; border: 2px solid var(--line); border-radius: 0; background: var(--paper); font-size: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 2px solid var(--line); background: transparent; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip-kanji { font: 800 1.1rem/1 var(--kanji); }
+.chip-count { font-size: .8125rem; opacity: .65; }
+.chip-fav svg { width: 18px; height: 18px; fill: currentColor; }
+.status { max-width: 1200px; margin: 20px auto 0; padding: 0 24px; color: var(--mute); }
+.status:empty { display: none; }
+
+/* ===== Карточки ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 32px 28px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+.card { position: relative; border: 2px solid var(--line); background: var(--paper); transition: transform .18s, box-shadow .18s; }
+.card-open { display: block; width: 100%; height: 100%; padding: 0 0 14px; border: 0; background: none; text-align: left; }
+.card-photo { display: block; aspect-ratio: 1; overflow: hidden; background: var(--wash); border-bottom: 6px solid rgb(var(--c)); }
+.card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card-name { display: block; padding: 10px 14px 0; font: 500 1.35rem/1.3 var(--display); }
+.card-faction { display: block; padding: 0 14px; color: var(--mute); font-size: .8125rem; line-height: 1.4; }
+.seal {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #000;
+  background: rgb(var(--c));
+  color: var(--on-c);
+  font: 800 1.35rem/1 var(--kanji);
   pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  z-index: 2;
 }
- 
-.to-top.visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+.fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
 }
- 
-@media (max-width: 700px) {
-  body { background-attachment: scroll; }
-  .profile { width: 100%; max-width: 340px; }
-  .container { padding: 20px; gap: 24px; }
-  .quote-box { padding: 24px; }
-  .quote blockquote { font-size: 20px; }
-  .toolbar { margin: 20px 16px 0; padding: 14px; }
+.fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.fav[aria-pressed="true"] { background: #000; }
+.fav[aria-pressed="true"] svg { fill: rgb(var(--c)); stroke: #fff; }
+
+.empty { max-width: 460px; margin: 0 auto; padding: 48px 24px 96px; text-align: center; }
+.footer { padding: 28px 24px 80px; border-top: 2px solid var(--line); color: var(--mute); font-size: .875rem; text-align: center; }
+
+/* ===== Окно персонажа ===== */
+.profile {
+  --h: min(86vh, 580px);
+  width: min(calc(var(--h) + 480px), calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
- 
-@media (prefers-reduced-motion: reduce) {
-  .profile { animation: none; opacity: 1; transform: none; }
-  .profile, .profile img, .card-inner, .to-top { transition: none; }
+.profile::backdrop { background: rgba(0, 0, 0, .78); }
+.profile-box { display: grid; grid-template-columns: minmax(0, var(--h)) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr); height: var(--h); }
+.profile-photo { min-height: 0; background: var(--wash); border-right: 6px solid rgb(var(--c)); }
+.profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-side { display: flex; flex-direction: column; min-height: 0; }
+.profile-text { position: relative; flex: 1; overflow-y: auto; padding: 28px 28px 20px; }
+.profile-kanji { position: absolute; top: 52px; right: 20px; font: 800 9rem/1 var(--kanji); opacity: .08; pointer-events: none; }
+.profile h2 { margin: 0 52px 8px 0; font: 700 clamp(2rem, 3.6vw, 2.75rem)/1.15 var(--display); }
+.profile-faction { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--mute); }
+.profile-faction::before { content: ''; width: 28px; height: 8px; background: rgb(var(--c)); border: 1px solid var(--ink); }
+.profile h3 { margin: 24px 0 10px; font: 500 1.35rem/1.3 var(--display); }
+.facts { margin: 0; padding: 0; list-style: none; }
+.facts li { position: relative; margin-bottom: 12px; padding-left: 24px; }
+.facts li::before { content: ''; position: absolute; top: .55em; left: 0; width: 10px; height: 10px; border: 1px solid var(--ink); background: rgb(var(--c)); }
+.profile-actions { display: flex; gap: 8px; padding: 12px; border-top: 2px solid var(--line); background: var(--paper); }
+.action { min-height: 44px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; border: 2px solid var(--line); background: transparent; font-weight: 500; line-height: 1.2; }
+.action-icon { flex: none; width: 44px; padding: 0 0 4px; font-size: 1.8rem; line-height: 1; }
+.action-grow { flex: 1; }
+.action svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.action[aria-pressed="true"] svg { fill: rgb(var(--c)); }
+.profile-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 2px solid #000; background: #fff; color: #000; font-size: 1.2rem; }
+
+/* ===== Лепестки и кнопка «Наверх» ===== */
+.petals { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+.petal { position: absolute; top: -20px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #ffd9e8, #ff8fbc); opacity: 0; animation: fall linear infinite; }
+@keyframes fall {
+  0%   { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: .85; }
+  25%  { transform: translate(20px, 25vh) rotate(90deg); }
+  50%  { transform: translate(-15px, 50vh) rotate(180deg); }
+  75%  { transform: translate(25px, 75vh) rotate(270deg); }
+  90%  { opacity: .85; }
+  100% { transform: translate(-10px, 110vh) rotate(360deg); opacity: 0; }
 }
- 
-.profile li:last-child {
-  margin-bottom: 0;
-}
- 
-.not-found {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-  padding: 20px;
-  position: relative;
-  z-index: 1;
-  box-sizing: border-box;
-}
- 
-.not-found h1 {
-  font-size: 96px;
-  margin: 0;
-  color: #f5c518;
-  text-shadow: 0 0 30px rgba(245, 197, 24, 0.4);
-}
- 
-.not-found p {
-  font-size: 18px;
-  color: whitesmoke;
-  max-width: 400px;
-  margin: 16px 0 24px;
-}
- 
-.not-found a {
-  color: #f5c518;
-  text-decoration: none;
-  border: 1px solid rgba(245, 197, 24, 0.4);
-  border-radius: 10px;
-  padding: 10px 20px;
-  transition: background 0.2s ease;
-}
- 
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 15; width: 48px; height: 48px; border: 2px solid #000; background: #fff; color: #000; font-size: 1.3rem; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.to-top.visible { visibility: visible; opacity: 1; }
+
+/* ===== Наведение мышкой ===== */
 @media (hover: hover) {
-  .not-found a:hover {
-    background: rgba(245, 197, 24, 0.15);
-  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(0, 0, 0, .35); }
+  .card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 rgb(var(--c)); }
+  .card:hover .card-photo img { transform: scale(1.05); }
+  .chip:hover[aria-pressed="false"], .action:hover { background: var(--wash); }
+}
+
+/* ===== Планшеты и телефоны ===== */
+@media (max-width: 760px) {
+  .profile { width: 100%; height: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; }
+  .profile-box { display: block; height: 100%; overflow-y: auto; }
+  .profile-photo { aspect-ratio: 1; width: 100%; max-height: 56vh; border-right: 0; border-bottom: 6px solid rgb(var(--c)); }
+  .profile-side { display: block; }
+  .profile-text { overflow: visible; padding: 20px; }
+  .profile h2 { margin-right: 0; }
+  .profile-actions { position: sticky; bottom: 0; gap: 6px; padding: 10px 8px; }
+  .action { padding: 6px; font-size: .875rem; }
+  .action-icon { width: 40px; font-size: 1.8rem; }
+}
+@media (max-width: 600px) {
+  .hero { min-height: 76vh; }
+  .toolbar { padding: 10px 14px; }
+  .toolbar-row { gap: 8px; }
+  .toolbar select { max-width: 138px; padding-left: 8px; padding-right: 4px; }
+  .chip-fav { padding: 5px 10px; }
+  .chip-label { display: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px 14px 56px; }
+  .card-open { padding-bottom: 10px; }
+  .card-name { padding: 8px 10px 0; font-size: 1.05rem; }
+  .card-faction { padding: 0 10px; font-size: .75rem; }
+  .seal { width: 30px; height: 30px; font-size: 1rem; }
+  .fav { top: 5px; right: 5px; width: 36px; height: 36px; }
+  .fav svg { width: 18px; height: 18px; }
+}
+
+/* Если в системе выключены анимации */
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
 <body>
- 
-<div class="ambient-glow"></div>
-<h1 class="page-title">Персонажи Bleach</h1>
-<section class="quote">
-<div class="quote-box">
-<blockquote>«Восхищение — чувство, наиболее далёкое от понимания».</blockquote>
-<p>— Айзен</p>
-</div>
-</section>
- 
-<section class="toolbar">
-  <input type="text" id="searchInput" class="toolbar-search" placeholder="Поиск персонажа…" aria-label="Поиск персонажа">
-  <select id="sortSelect" class="toolbar-select" aria-label="Сортировка">
-    <option value="default">По порядку</option>
-    <option value="az">Имя (А-Я)</option>
-    <option value="za">Имя (Я-А)</option>
-  </select>
-  <div class="filters" id="filters">
-    <button type="button" class="filter-btn active" data-filter="all">Все</button>
-    <button type="button" class="filter-btn" data-filter="shinigami">Шинигами</button>
-    <button type="button" class="filter-btn" data-filter="exiled">Изгнанники и предатели</button>
-    <button type="button" class="filter-btn" data-filter="arrancar">Арранкары</button>
-    <button type="button" class="filter-btn" data-filter="human">Люди</button>
-    <button type="button" class="filter-btn" data-filter="quincy">Квинси</button>
-    <button type="button" class="filter-btn" data-filter="visored">Вайзарды</button>
+
+<header class="hero">
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Тёмная тема" title="Тёмная тема">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+  </button>
+  <h1 class="hero-title">
+    <span class="hero-mark">BLEACH</span>
+    <span class="hero-sub">Персонажи и факты о них</span>
+  </h1>
+  <div class="hero-actions">
+    <button type="button" class="btn btn-solid" id="browseBtn">Смотреть персонажей</button>
+    <button type="button" class="btn" id="randomBtn">Случайный персонаж</button>
   </div>
-</section>
-<p class="no-results" id="noResults" hidden>Персонаж не найден 😢</p>
- 
-<div class="container">
-<div class="profile" data-name="Рукия Кучики" data-faction="shinigami" style="--c: 173, 216, 230">
-<div class="card-inner"><div class="card-front"><h2>Рукия Кучики</h2><img alt="Рукия Кучики" src="images/rukia.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Рукия Кучики - сложный и благородный персонаж, сочетающий скромность, элегантность и внутреннюю силу. Она сдержанная, сильная и дисциплинированная, но порой бывает весёлой и раздражительной.</p><h3>Факты о ней</h3><ul>
-<li>Занпакто — Соде но Шираюки, банкай — «<strong>Хакка но Тогаме</strong>», покрывает всё вокруг сакурами изо льда</li>
-<li>Обожает животных, особенно зайцев — рисовать умеет только их, причём весьма своеобразно, судя по реакции окружающих</li>
-<li>Мой кинн — персонаж, с которым ассоциирую себя сильнее всего среди всех шинигами</li>
-<li>Её банкай способен убить её саму быстрее, чем врага — настолько мощная техника, что обращаться с ней приходится крайне осторожно</li>
-<li>Изначально должна была стать героиней с косой, а не с мечом — такую версию Кубо в итоге отклонил ещё на стадии набросков</li>
-<li>Сестра Хисана вышла замуж за Бьякую и позже погибла от болезни, так и не признавшись мужу, что всю жизнь искала родную сестру</li>
-</ul></div></div></div>
-<div class="profile" data-name="Ичиго Куросаки" data-faction="shinigami" style="--c: 255, 165, 0">
-<div class="card-inner"><div class="card-front"><h2>Ичиго Куросаки</h2><img alt="Ичиго Куросаки" src="images/ichigo.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Ичиго Куросаки - главный герой. Он слегка вспыльчивый и упрямый, но когда его близким угрожает опасность, он никогда не останется в стороне и будет защищать их до последнего.</p><h3>Факты о нём</h3><ul>
-<li>Объединяет в себе силы шинигами, пустого, квинси и фулбрингера</li>
-<li>Его занпакто — «<strong>Зангецу</strong>»; в истинном облике это два клинка разной длины</li>
-<li>Фирменная атака — «<strong>Гэцуга Тэнсё</strong>»: мощная волна духовной энергии, срывающаяся с клинка</li>
-<li>Банкай «<strong>Тэнса Зангецу</strong>» превращает меч в чёрный клинок и резко увеличивает скорость Ичиго</li>
-<li>Может надевать маску пустого, которая на время сильно повышает его силу и скорость</li>
-<li>«<strong>Мугецу</strong>» — последняя форма Гэцуги, которой он победил Айзена ценой своих сил шинигами</li>
-<li>Обладает огромной духовной силой, которую в начале истории почти не умел сдерживать</li>
-</ul></div></div></div>
-<div class="profile" data-name="Орихимэ Иноуэ" data-faction="human" style="--c: 255, 127, 80">
-<div class="card-inner"><div class="card-front"><h2>Орихимэ Иноуэ</h2><img alt="Орихимэ Иноуэ" src="images/orihime.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Орихимэ Иноуэ - легкомысленная девушка. Добрая, оптимистичная, независимая и заботливая, с очень развитым воображением.</p><h3>Факты о ней</h3><ul>
-<li>«<strong>Сюн Сюн Рикка</strong>» — главный козырь в бою: шесть духов-фей не лечат раны, а полностью отменяют сам факт повреждения</li>
-<li>Пацифист: ей тяжело смотреть на раненых, даже союзников — искренне мечтает, чтобы конфликты решались без единой драки</li>
-<li>Осталась без родителей — её вырастил старший брат Сора, который позже погиб и на время стал пустым прямо у неё на глазах</li>
-<li>По задумке должна была умереть в начале истории, но автор передумал, и под конец она стала женой Ичиго</li>
-<li>Её лучшая подруга — Тацуки, знавшая о её чувствах к Ичиго ещё до того, как это стало очевидно всем остальным</li>
-<li>Похищена Айзеном из-за «<strong>Соутен Кисшун</strong>» — техники, обращающей время вспять, которую он планировал использовать в своих целях</li>
-</ul></div></div></div>
-<div class="profile" data-name="Ясутора Садо" data-faction="human" style="--c: 210, 105, 30">
-<div class="card-inner"><div class="card-front"><h2>Ясутора Садо</h2><img alt="Ясутора Садо" src="images/chad.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Ясутора Садо, для друзей просто Чад - молчаливый и спокойный гигант с добрым сердцем. Говорит он мало, зато в трудную минуту всегда оказывается рядом и без лишних слов встаёт на защиту тех, кто ему дорог.</p><h3>Факты о нём</h3><ul>
-<li>Наполовину мексиканец, наполовину японец, а «Чад» — прозвище, под которым его знают друзья</li>
-<li>Один из самых высоких персонажей истории — около двух метров роста, из-за чего выделяется в любой толпе</li>
-<li>Правая рука — «<strong>Бразо Дерече де Хигантэ</strong>» («Рука гиганта»): покрывается бронёй, а главный приём — мощнейший удар «Эль Директо»</li>
-<li>Левая рука — «<strong>Бразо Исьерда дель Диабло</strong>» («Рука дьявола»): чёрная, с золотыми шипами, выпускает разрушительные выстрелы энергии — «Ла Муэрте»</li>
-<li>Очень любит животных и всегда относится к ним с заботой, в том числе к своему попугаю</li>
-<li>Дерётся не ради самой драки, а чтобы защитить друзей, и поэтому долго сдерживает свою силу</li>
-</ul></div></div></div>
-<div class="profile" data-name="Шинджи Хирако" data-faction="visored" style="--c: 255, 255, 0">
-<div class="card-inner"><div class="card-front"><h2>окариХ иждниШ</h2><img alt="Шинджи Хирако" src="images/shinji.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Шинджи Хирако - харизматичный, легкомысленный и часто комичный персонаж. Он дерзок, любит подшучивать, но при необходимости проявляет мудрость.</p><h3>Факты о нём</h3><ul>
-<li>Капитан 5 отряда «Готей 13» — с этой должности его сместил как раз Айзен, устроив против него заговор</li>
-<li>Его занпакто — «Саканаде», способный менять местами чувства цели, так что верх и низ путаются в один миг</li>
-<li>Он редко высвобождает свой банкай, использует его лишь в самых редких и по-настоящему безвыходных случаях</li>
-<li>Кинн Мирона — ещё один персонаж из личного списка</li>
-<li>По одной из версий, его банкай называется «<strong>Сакашима Екошима Хаппофусараги</strong>» и заставляет врагов драться друг против друга — поэтому Шинджи старается не применять его рядом с союзниками</li>
-<li>Искренне полюбил человеческую культуру конца XX века, живя в изгнании, — увлёкся джазом и до сих пор носит галстуки</li>
-</ul></div></div></div>
-<div class="profile" data-name="Сой-Фон" data-faction="shinigami" style="--c: 255, 215, 0">
-<div class="card-inner"><div class="card-front"><h2>Сой-Фон</h2><img alt="Сой-Фон" src="images/soifon.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Сой-Фон твёрдо верна, решительна и непреклонна в своих убеждениях. Она сдержанная, серьёзная и хладнокровная даже к своим подчинённым. Одержима Йоруичи Шихоин.</p><h3>Факты о ней</h3><ul>
-<li>Её банкай «<strong>Джакухо Райкобен</strong>» превращает руку в подобие пушки — выстрел получается медленным, зато один точный удар пробивает что угодно</li>
-<li>Капитан 2 отряда «Готей 13» и, как и Йоруичи когда-то, по совместительству командующая тайными силами Онмицукидо</li>
-<li>Не любит кошек — иронично, ведь объект её обожания, Йоруичи, регулярно превращается именно в чёрную кошку</li>
-<li>Боготворила Йоруичи, пока та была в Обществе душ; когда Йоруичи покинула его, Сой-Фон восприняла это как предательство</li>
-<li>Самый быстрый капитан в «Готей 13», уступает в скорости разве что своей бывшей наставнице Йоруичи</li>
-<li>Её настоящее имя — Шаолин-Фон; имя «Сой-Фон» она взяла позже, уже будучи в рядах «Готей 13»</li>
-</ul></div></div></div>
-<div class="profile" data-name="Ренджи Абарай" data-faction="shinigami" style="--c: 220, 20, 60">
-<div class="card-inner"><div class="card-front"><h2>Ренджи Абарай</h2><img alt="Ренджи Абарай" src="images/renji.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Ренджи Абарай - довольно дерзкий и вспыльчивый шинигами. Обладает твёрдой решимостью и преданностью. Он архетип типичного боевого персонажа со сложным характером.</p><h3>Факты о нём</h3><ul>
-<li>У них с Ичиго на удивление схожий стиль боя — прямолинейный и силовой, об этом в шутку говорил даже Ясутора Садо (Чад)</li>
-<li>Его цель — превзойти по силе Бьякую Кучики, своего капитана, которому он проиграл в самом начале истории и до сих пор не может это забыть</li>
-<li>Лейтенант 6 отряда «Готей 13», служит под началом Бьякуи Кучики, хотя когда-то они были скорее соперниками</li>
-<li>Шикай «Забимару» разделяет занпакто на сегменты, позволяя ему удлиняться и атаковать подобно хлысту</li>
-<li>Истинный банкай — «<strong>Соо Забимару</strong>» — с огромной обезьяньей рукой и змееподобным клинком, одна из самых причудливых форм банкая во всей серии</li>
-<li>Рукия Кучики — его главный мотиватор ещё с детства: ради неё он готов становиться сильнее, даже когда шансов почти нет</li>
-</ul></div></div></div>
-<div class="profile" data-name="Бьякуя Кучики" data-faction="shinigami" style="--c: 255, 192, 203">
-<div class="card-inner"><div class="card-front"><h2>Бьякуя Кучики</h2><img alt="Бьякуя Кучики" src="images/byakuya.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Бьякуя Кучики - часто ведёт себя в аристократической манере, апатичен и невозмутим по отношению к другим. Нередко ставит себя выше остальных, но имеет чувства к дорогим ему людям.</p><h3>Факты о нём</h3><ul>
-<li>Занимает должность капитана 6 отряда «Готей 13» уже более сотни лет, его нынешний лейтенант — Ренджи Абарай</li>
-<li>Шикай «<strong>Сенбонзакура</strong>» (команда «Осыпайся») превращает занпакто в тысячу с лишним смертоносных лезвий, похожих на лепестки сакуры; банкай — «<strong>Сенбонзакура Кагэёси</strong>», где лепестков в разы больше, а главные техники — «Сэнкэй», «Гокэй» и «Хакутэйкэн»</li>
-<li>Бьякуя невероятно быстр, но по чистой скорости всё же уступает и Сой-Фон, и Йоруичи Шихоин</li>
-<li>Однажды принял Рукию в благородную семью Кучики — во многом ради памяти о покойной жене Хисане</li>
-<li>Он 28-й глава благородного клана Кучики, а белые украшения в волосах, кэнсэйкан, — знак главы рода</li>
-<li>Состоит в клубе каллиграфии в качестве председателя — увлечение, разительно контрастирующее с его боевой репутацией</li>
-</ul></div></div></div>
-<div class="profile" data-name="Шунсуй Кераку" data-faction="shinigami" style="--c: 76, 175, 80">
-<div class="card-inner"><div class="card-front"><h2>Шунсуй Кераку</h2><img alt="Шунсуй Кераку" src="images/kyoraku.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Шунсуй Кераку - кажется ленивым и беспечным, но за этим скрывается один из сильнейших капитанов «Готей 13». В бою он хладнокровен, мудр и всегда готов защитить своих союзников.</p><h3>Факты о нем</h3><ul>
-<li>Раньше занимал должность капитана 8 отряда «Готей 13», позже стал капитаном-командующим</li>
-<li>Его занпакто считается одним из самых необычных в сообществе душ</li>
-<li>Его Шикай и Банкай основаны на концепции превращения детских игр в реальность. Если правила игры установлены, их обязаны соблюдать все, включая самого Кераку</li>
-<li>Так же, как и Укитаке, Кераку был учеником Генрюсая Ямамото</li>
-<li>Предпочитает решать конфликты мирным путем</li>
-<li>Не прочь выпить в свободное время</li>
-</ul></div></div></div>
-<div class="profile" data-name="Йоруичи Шихоин" data-faction="exiled" style="--c: 147, 112, 219">
-<div class="card-inner"><div class="card-front"><h2>Йоруичи Шихоин</h2><img alt="Йоруичи Шихоин" src="images/yoruichi.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Йоруичи Шихоин - дерзкая, уверенная в себе и невероятно харизматичная. Обожает поддразнивать окружающих и держаться легко, но в бою становится собранной и хладнокровной, полагаясь на скорость и голые руки куда больше, чем на занпакто.</p><h3>Факты о ней</h3><ul>
-<li>Бывшая капитан 2 отряда и командующая Онмицукидо — тайной силой «Готей 13»</li>
-<li>Мастер сюмпо — считается самым быстрым бойцом в истории Общества душ</li>
-<li>Занпакто носит с собой, но почти никогда не применяет его в бою — сражается голыми руками</li>
-<li>Фирменная техника — «<strong>Шунко</strong>», сочетание рукопашного боя и кидо</li>
-<li>Умеет превращаться в чёрную кошку</li>
-<li>Была наставницей Сой-Фон в Обществе душ; близкая подруга и союзница Урахары Киске</li>
-</ul></div></div></div>
-<div class="profile" data-name="Айзен Соскэ" data-faction="exiled" style="--c: 148, 0, 211">
-<div class="card-inner"><div class="card-front"><h2>Айзен Соскэ</h2><img alt="Айзен Соскэ" src="images/aizen.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Айзен Соскэ - хладнокровный и предельно расчётливый персонаж, который годами скрывал истинные намерения под маской образцового капитана. Говорит спокойно и снисходительно даже в разгар битвы, а любое поражение воспринимает как часть большего замысла.</p><h3>Факты о нём</h3><ul>
-<li>Занпакто «<strong>Кёка Суйгецу</strong>» — полный гипноз: тот, кто хоть раз увидел клинок обнажённым, больше не отличает иллюзию от реальности</li>
-<li>Бывший капитан 5 отряда «Готей 13» — до предательства считался одним из самых уважаемых</li>
-<li>Инсценировал собственную смерть, чтобы скрыть настоящий план</li>
-<li>Внедрил себе в грудь Хогёку — артефакт, стирающий грань между шинигами и пустым</li>
-<li>Обожает чай — пьёт его невозмутимо даже в разгар самых напряжённых моментов</li>
-<li>После поражения от Ичиго приговорён к 20 000 лет заключения в Мукэне — самом глубоком уровне тюрьмы Общества душ</li>
-</ul></div></div></div>
-<div class="profile" data-name="Урю Исида" data-faction="quincy" style="--c: 0, 255, 255">
-<div class="card-inner"><div class="card-front"><h2>Урю Исида</h2><img alt="Урю Исида" src="images/ishida.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Урю Исида - гордый, педантичный и очень принципиальный квинси, который поначалу презирает синигами, но постепенно становится одним из самых надёжных союзников Ичиго. Держится холодно и с достоинством, но за этим скрывается глубокая забота о друзьях.</p><h3>Факты о нём</h3><ul>
-<li>Внук Соукена Исиды — квинси, погибшего от пустого на глазах у Урю, пока синигами не успели прийти на помощь; это и породило его неприязнь к ним</li>
-<li>Сложные отношения с отцом Рюкеном — тот считает путь квинси бесполезным и выбрал карьеру врача</li>
-<li>Сражается луком, полностью сформированным из духовной энергии, а не мечом</li>
-<li>В бою с Маюри Куроцучи применил «<strong>Letzt Stil</strong>» — мощнейшую, но нестабильную технику, после которой на время лишился сил</li>
-<li>Позже осваивает «<strong>Vollständig</strong>» — усовершенствованную версию той же идеи, уже без разрушительных последствий</li>
-<li>Прекрасно шьёт — неожиданное хобби для такого серьёзного персонажа</li>
-</ul></div></div></div>
-<div class="profile" data-name="Кенпачи Зараки" data-faction="shinigami" style="--c: 178, 34, 34">
-<div class="card-inner"><div class="card-front"><h2>Кенпачи Зараки</h2><img alt="Кенпачи Зараки" src="images/kenpachi.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Кенпачи Зараки - дикий, свирепый и абсолютно бесстрашный капитан 11 отряда, который живёт ради одного — по-настоящему сильного противника. Груб и прямолинеен, но по-своему предан немногим, кого считает своими.</p><h3>Факты о нём</h3><ul>
-<li>Занпакто «<strong>Нозараши</strong>» — большую часть истории Кенпачи вообще не мог его услышать и сражался только запечатанным клинком</li>
-<li>Особая повязка на правом глазу от 12 отряда специально гасит большую часть его силы — носит добровольно, чтобы бои длились дольше</li>
-<li>Нашёл в Руконгае безымянную девочку и сам назвал её Ячиру, сделав своим лейтенантом</li>
-<li>Позже выясняется, что Ячиру — не просто ребёнок, а живое воплощение духа его же занпакто</li>
-<li>Шрам через лицо и глаз получил ещё ребёнком в поединке с Ретсу Уноханой — та самая схватка впервые подарила ему настоящее удовольствие от боя</li>
-<li>Сражается ради самого боя, а не ради ранга или долга — травмы и смерть считает честной платой за хорошую схватку</li>
-</ul></div></div></div>
-<div class="profile" data-name="Иккаку Мадарамэ" data-faction="shinigami" style="--c: 230, 90, 50">
-<div class="card-inner"><div class="card-front"><h2>Иккаку Мадарамэ</h2><img alt="Иккаку Мадарамэ" src="images/ikkaku.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Иккаку Мадарамэ - горячий, прямолинейный и азартный боец, который живёт ради хорошей драки. Он гордый и вспыльчивый, но честный и очень преданный своим людям, а победа ради победы для него ничего не значит, если бой был неинтересным.</p><h3>Факты о нём</h3><ul>
-<li>Третий офицер 11 отряда «Готей 13» — отряда, где ранг определяется исключительно силой в бою</li>
-<li>Беззаветно предан капитану Кенпачи Зараки и считает за честь служить под его началом</li>
-<li>Его лучший друг и постоянный напарник по отряду — Юмичика Аясэгава, с которым они всегда сражаются бок о бок</li>
-<li>Занпакто «<strong>Хозукимару</strong>» в шикае превращается в копьё; команда высвобождения — «Растянись, Хозукимару»</li>
-<li>Банкай — «<strong>Рюмон Хозукимару</strong>», который он применяет в Каракуре против Эдрада Лионеса</li>
-<li>Одним из первых в Обществе душ сошёлся в бою с Ичиго — схватка началась как поединок ради удовольствия и закончилась взаимным уважением</li>
-</ul></div></div></div>
-<div class="profile" data-name="Нелл" data-faction="arrancar" style="--c: 60, 179, 113">
-<div class="card-inner"><div class="card-front"><h2>Нелл</h2><img alt="Нелл" src="images/nel.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Нелл - в детском облике невероятно игривая, простодушная и добрая, полная противоположность большинству эспады. Во взрослой форме — благородная и рассудительная воительница, которая дерётся только по весомой причине, а не ради удовольствия от убийства.</p><h3>Факты о ней</h3><ul>
-<li>Её полное имя — Неллиель Ту Одельшванк</li>
-<li>Бывшая 3-я Эспада (Терсера) в армии Айзена — редкий случай, когда женщина занимала настолько высокий ранг среди эспады</li>
-<li>Нноитра Гига люто завидовал именно тому, что женщина оказалась сильнее него, и сговорился со Сзаэлем Апорро Гранцем, чтобы устроить на неё засаду</li>
-<li>В той засаде ей раскололи маску и высосали большую часть сил — из-за этого она превратилась в ребёнка и потеряла всю память</li>
-<li>Пеше и Дондочакка, её бывшие подчинённые, с тех пор притворяются её старшими братьями, чтобы защищать её в облике ребёнка</li>
-<li>Полное освобождение называется «<strong>Гамуза</strong>» — возвращает ей взрослую форму, память и полную силу</li>
-</ul></div></div></div>
-<div class="profile" data-name="Тоширо Хицугая" data-faction="shinigami" style="--c: 100, 190, 255">
-<div class="card-inner"><div class="card-front"><h2>Тоширо Хицугая</h2><img alt="Тоширо Хицугая" src="images/toshiro.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Тоширо Хицугая - серьёзный, собранный и вспыльчивый капитан, который выглядит как ребёнок, но держится строже многих взрослых. Он требователен к себе и подчинённым, а за холодностью скрывает заботу о близких.</p><h3>Факты о нём</h3><ul>
-<li>Капитан 10 отряда «Готей 13» — один из самых молодых капитанов в истории, хотя на самом деле он намного старше, чем выглядит</li>
-<li>Его занпакто «<strong>Хёринмару</strong>» — сильнейший ледяной занпакто, принимающий облик ледяного дракона; команда высвобождения — «Сотэн ни дзасэ, Хёринмару»</li>
-<li>Банкай — «<strong>Дайгурэн Хёринмару</strong>»: он обретает крылья, хвост и когти из льда, но изначально сила банкая ограничена по времени. Позже Хицугая достигает совершенной (истинной) формы банкая: она превращает его во взрослого мужчину и многократно усиливает возможности меча</li>
-<li>Хёринмару подчиняет себе погоду: при высвобождении вокруг Хицугаи собираются тучи и резко падает температура, а влага в воздухе превращается в лёд</li>
-<li>Его лейтенант — Рангику Мацумото, любящая отдых и вечно сбегающая от бумаг, так что капитану приходится разбирать документы за двоих</li>
-<li>Болезненно относится к своему росту: любая шутка о нём выводит его из себя</li>
-</ul></div></div></div>
-<div class="profile" data-name="Рецу Унохана" data-faction="shinigami" style="--c: 220, 110, 140">
-<div class="card-inner"><div class="card-front"><h2>Рецу Унохана</h2><img alt="Рецу Унохана" src="images/unohana.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Рецу Унохана - спокойная, вежливая и невероятно мягкая на вид женщина, которая никогда не повышает голос. За тёплой улыбкой скрывается пугающая сила, о которой знают лишь немногие, а её доброта и хладнокровие в бою одинаково искренни.</p><h3>Факты о ней</h3><ul>
-<li>Капитан 4 отряда «Готей 13», который занимается лечением, и лучший целитель Общества душ — к ней обращаются даже самые закалённые бойцы</li>
-<li>В прошлом носила титул Кенпачи — так называют сильнейшего воина «Готей 13», — то есть была самым опасным бойцом, прежде чем стать целительницей</li>
-<li>Её настоящее имя — Ячиру, а имя «Рецу» она взяла позже</li>
-<li>Её лейтенант — Исане Котэцу, высокая и добродушная девушка, которая во всём следует за капитаном</li>
-<li>Всегда улыбается и говорит мягко, даже когда сердится, и именно поэтому её спокойствие пугает больше любого крика</li>
-<li>Банкай — «<strong>Миназуки</strong>» (пишется другими иероглифами, чем её шикай): занпакто высвобождает густую тёмно-красную жидкость, похожую на кровь, которая при контакте растворяет плоть противника до скелета, а навыки целительницы позволяют ей раз за разом убивать противника и тут же исцелять его на грани жизни и смерти, как в её тренировке с Зараки</li>
-</ul></div></div></div>
-<div class="profile" data-name="Генрюсай Ямамото" data-faction="shinigami" style="--c: 205, 133, 63">
-<div class="card-inner"><div class="card-front"><h2>Генрюсай Ямамото</h2><img alt="Генрюсай Ямамото" src="images/yamamoto.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Генрюсай Ямамото - суровый, мудрый и непреклонный капитан-командующий, который держит весь «Готей 13» в руках. К врагам он беспощаден, а в вопросах долга не знает исключений, но к подчинённым относится как наставник к ученикам.</p><h3>Факты о нём</h3><ul>
-<li>Капитан-командующий «Готей 13» и капитан 1 отряда — старейший и один из сильнейших шинигами в Обществе душ</li>
-<li>Основал Академию шинигами и воспитал многих будущих капитанов, в том числе Шунсуя Кераку и Укитаке</li>
-<li>Его занпакто «<strong>Рюдзин Дзякка</strong>» — сильнейший огненный занпакто в Обществе душ, способный испепелить всё на своём пути</li>
-<li>Банкай — «<strong>Занка но Тачи</strong>»: вся мощь пламени сжимается внутри клинка, а сам банкай делится на четыре формы. В одной из них тело Ямамото окутывает пламя температурой около 15 миллионов градусов, как у ядра Солнца, и к нему невозможно приблизиться. Но если использовать банкай слишком долго, он начинает разрушать и окружающий мир, и самого Ямамото</li>
-<li>Его лейтенант — Тёдзиро Сасакибэ, верный помощник, который сопровождает его во всех делах</li>
-<li>Владеет всеми четырьмя стилями боя шинигами: фехтованием, рукопашным боем (хакуда), скоростным перемещением (шунпо) и высшей магией кидо, а его духовное давление внушает ужас даже капитанам</li>
-</ul></div></div></div>
-<div class="profile" data-name="Киске Урахара" data-faction="exiled" style="--c: 165, 205, 80">
-<div class="card-inner"><div class="card-front"><h2>Киске Урахара</h2><img alt="Киске Урахара" src="images/urahara.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Киске Урахара - обманчиво беззаботный хозяин магазинчика, который прячет лицо за веером и сыплет шутками, хотя на самом деле остаётся одним из самых умных и опытных бойцов. Он хитёр, расчётлив и почти всегда на шаг опережает врагов.</p><h3>Факты о нём</h3><ul>
-<li>Бывший капитан 12 отряда «Готей 13» и основатель Научно-исследовательского института, где разрабатывали новейшие технологии Общества душ</li>
-<li>Сто с лишним лет назад Айзен подставил его, обвинив в экспериментах над шинигами, и Урахару изгнали из Общества душ вместе с Тессаем Цукабиси</li>
-<li>Создал Хогёку — тот самый артефакт, который позже оказался в груди Айзена</li>
-<li>Держит магазин «Урахара Сётэн» в Каракуре и помогает Ичиго осваивать силы шинигами</li>
-<li>Его занпакто «<strong>Бенихимэ</strong>» («Красная принцесса») скрыт в трости; команда высвобождения — «Проснись, Бенихимэ»</li>
-<li>Банкай — «<strong>Каннонбираки Бенихимэ Аратамэ</strong>»: появляется гигантская женщина с тёмными заплетёнными волосами и руками как у манекена, а сам Урахара сражается мечом шикая. Банкай перекраивает всё, чего касается: рассекает цели как ножом, сшивает и исцеляет (так Урахара восстановил себе глаза) и усиливает вещи. Урахара освоил его всего за три дня</li>
-</ul></div></div></div>
-<div class="profile" data-name="Маюри Куроцучи" data-faction="shinigami" style="--c: 218, 165, 32">
-<div class="card-inner"><div class="card-front"><h2>Маюри Куроцучи</h2><img alt="Маюри Куроцучи" src="images/mayuri.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Маюри Куроцучи - безумный, жестокий и крайне самовлюблённый учёный, для которого любой противник и союзник — лишь материал для эксперимента. Он язвителен и высокомерен, а за страстью к науке скрывается желание доказать своё превосходство над всеми, особенно над Урахарой.</p><h3>Факты о нём</h3><ul>
-<li>Капитан 12 отряда «Готей 13» и директор Научно-исследовательского института, который он возглавил после изгнания Урахары</li>
-<li>Его лейтенант — Нему Куроцучи, созданная им самим искусственная шинигами, которую он считает своим лучшим творением</li>
-<li>Его занпакто «<strong>Асисоги Дзидзо</strong>» в шикае принимает облик золотой фигуры, похожей на младенца, и поражает врагов ядом</li>
-<li>Банкай — «<strong>Конджики Асисоги Дзидзо</strong>»: гигантская золотая статуя-младенец, связанная с его смертоносными ядами</li>
-<li>Сражался с Урю Исидой в Обществе душ и победил Сзаэля Апорро Гранца в Уэко Мундо, превратив бой в научный эксперимент</li>
-<li>Давний соперник Киске Урахары: ненавидит его и стремится превзойти во всём, что касается науки и технологий</li>
-</ul></div></div></div>
-<div class="profile" data-name="Гин Ичимару" data-faction="exiled" style="--c: 192, 192, 192">
-<div class="card-inner"><div class="card-front"><h2>Гин Ичимару</h2><img alt="Гин Ичимару" src="images/gin.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Гин Ичимару - загадочный и обманчиво добродушный персонаж с вечной хитрой улыбкой на лице и почти всегда прикрытыми глазами. За внешней несерьёзностью скрывается человек, который сто с лишним лет играл роль преданного слуги ради одной-единственной цели.</p><h3>Факты о нём</h3><ul>
-<li>Бывший капитан 3 отряда «Готей 13», его лейтенант — Изуру Кира</li>
-<li>Занпакто «<strong>Синсо</strong>» способен мгновенно удлиняться на огромное расстояние с разрушительной силой удара</li>
-<li>В детстве нашёл в Руконгае избитую и лишённую части души Рангику Мацумото — с тех пор она единственный человек, о ком он искренне заботится</li>
-<li>Узнав, что душу Рангику похитил именно Айзен ради Хогёку, окончил академию синигами всего за год и годами готовил план мести</li>
-<li>Больше века изображал преданного соратника Айзена, тщательно изучая слабости его занпакто</li>
-<li>Попытка убить Айзена провалилась — тот уже успел получить силу Хогёку и пережил удар, ставший бы смертельным для кого угодно другого</li>
-</ul></div></div></div>
-<div class="profile" data-name="Гриммджоу Джагерджак" data-faction="arrancar" style="--c: 30, 144, 255">
-<div class="card-inner"><div class="card-front"><h2>Гриммджоу</h2><img alt="Гриммджоу Джагерджак" src="images/grimmjow.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Гриммджоу Джагерджак - свирепый, гордый и бесстрашный арранкар, который воспринимает мир как арену для боя. Он вспыльчив и самоуверен, не терпит приказов и уважает только тех, кто способен его победить.</p><h3>Факты о нём</h3><ul>
-<li>Шестая Эспада (Секста) в армии Айзена и один из самых яростных бойцов среди арранкаров</li>
-<li>Его сильнейшая атака — «<strong>Десгаррон</strong>»: когти начинают светиться, и рассекающим движением он запускает в противника до десяти длинных и острых «когтей» из рейяцу. Мощь атаки такова, что Ичиго мог лишь уклоняться и принимать удары, а в решающий момент смог прорваться только силой воли</li>
-<li>Живёт ради схваток и готов нарушить приказ, лишь бы сразиться с сильным противником</li>
-<li>Главный соперник Ичиго среди арранкаров: они сражаются друг с другом снова и снова</li>
-<li>Его занпакто — «<strong>Пантера</strong>»: при высвобождении он принимает облик хищного зверя с когтями и хвостом</li>
-<li>Выделяется ярко-голубыми волосами и остатком маски в виде челюсти на лице</li>
-</ul></div></div></div>
-<div class="profile" data-name="Улькиорра Сифер" data-faction="arrancar" style="--c: 0, 230, 118">
-<div class="card-inner"><div class="card-front"><h2>Улькиорра Сифер</h2><img alt="Улькиорра Сифер" src="images/ulquiorra.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Улькиорра Сифер - холодный, молчаливый и абсолютно безэмоциональный арранкар, который говорит ровным голосом и почти никогда не меняется в лице. Он предан Айзену и воспринимает всё вокруг с равнодушием, а единственное, чего он не понимает, это человеческое сердце.</p><h3>Факты о нём</h3><ul>
-<li>Четвёртая Эспада (Куатро) в армии Айзена — один из самых преданных ему арранкаров</li>
-<li>Его занпакто — «<strong>Мурсьелаго</strong>» («Летучая мышь»): при высвобождении у Улькиорры вырастают чёрные крылья и появляется рогатый шлем, он становится очень быстрым и может создавать копья из серо — «Ланса дель Релампаго»</li>
-<li>Владеет «<strong>Серо Оскурас</strong>» — чёрным серо, которое считается, возможно, сильнейшей разновидностью серо</li>
-<li>Единственный известный арранкар, который достиг второго этапа высвобождения, «Сегунда Этапа»: о нём не знали ни Айзен, ни остальные Эспады</li>
-<li>Может быстро восстанавливать любую часть тела, кроме мозга и внутренних органов, и при этом не теряет в силе — других арранкаров лишили этой способности ради большей мощи</li>
-<li>По приказу Айзена привёл Орихимэ в Лас-Ночес и держал её там, расспрашивал о том, что такое сердце, а в последние мгновения протягивает к ней руку</li>
-</ul></div></div></div>
-<div class="profile" data-name="Койот Старрк" data-faction="arrancar" style="--c: 176, 196, 222">
-<div class="card-inner"><div class="card-front"><h2>Койот Старрк</h2><img alt="Койот Старрк" src="images/starrk.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Койот Старрк - ленивый, сонный и подчёркнуто равнодушный арранкар, который предпочитает дремать, а не сражаться. Несмотря на это, он сильнейший из Эспады, а за его вечной апатией скрывается глубокое одиночество.</p><h3>Факты о нём</h3><ul>
-<li>Первая Эспада (Примера) в армии Айзена — сильнейший из всех арранкаров Эспады</li>
-<li>Будучи пустым, обладал настолько огромной духовной силой, что одним своим присутствием убивал других пустых, и остался совершенно один</li>
-<li>Чтобы избавиться от одиночества, разделил собственную душу надвое — так появилась Лилинетт Джинджербак, его вторая половина и вечная спутница</li>
-<li>Его занпакто — «<strong>Лос Лобос</strong>» («Волки»): при высвобождении Старрк берёт два пистолета, а Лилинетт становится частью оружия</li>
-<li>Фирменная техника — «<strong>Cero Metralleta</strong>»: он выпускает очередь из множества серо подряд, словно из пулемёта</li>
-<li>В Каракуре сражался с капитанами Шунсуем Кераку и Дзюсиро Укитакэ</li>
-</ul></div></div></div>
-<div class="profile" data-name="Барраган Луизенбарн" data-faction="arrancar" style="--c: 170, 150, 190">
-<div class="card-inner"><div class="card-front"><h2>Барраган Луизенбарн</h2><img alt="Барраган Луизенбарн" src="images/barragan.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Барраган Луизенбарн - надменный, властный и вспыльчивый арранкар, бывший король Уэко Мундо. Он считает себя владыкой, перед которым всё рано или поздно обращается в прах, служит Айзену против воли и мечтает ему отомстить.</p><h3>Факты о нём</h3><ul>
-<li>Вторая Эспада (Сегунда) в армии Айзена</li>
-<li>До прихода Айзена правил Уэко Мундо и называл себя его королём</li>
-<li>Олицетворяет аспект смерти — старость: всё, что попадает под его силу, стремительно стареет и разрушается</li>
-<li>Его занпакто — «<strong>Арроганте</strong>» («Высокомерный»): при высвобождении Барраган превращается в скелет с короной, одетый в чёрную мантию</li>
-<li>Самая опасная техника — «<strong>Респира</strong>»: тёмное дыхание смерти, от которого гниёт и рассыпается всё, чего оно коснётся</li>
-<li>В Каракуре бился с Сой-Фон, а погиб, когда Хачиген Ушода переместил часть Респиры внутрь его тела; в последний миг Барраган метнул топор в Айзена</li>
-</ul></div></div></div>
-<div class="profile" data-name="Сзаэль Апорро Гранц" data-faction="arrancar" style="--c: 255, 105, 180">
-<div class="card-inner"><div class="card-front"><h2>Сзаэль Апорро</h2><img alt="Сзаэль Апорро Гранц" src="images/szayel.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Сзаэль Апорро Гранц - утончённый, изощрённый и крайне самовлюблённый учёный среди арранкаров. Он считает себя воплощением красоты и гениальности, с презрением относится к «грубой» силе и обожает ставить эксперименты на живых противниках.</p><h3>Факты о нём</h3><ul>
-<li>Восьмая Эспада (Октава) в армии Айзена и главный учёный Лас-Ночес</li>
-<li>Выделяется розовыми волосами и очками, а остаток маски у него расположен на лице, как оправа очков</li>
-<li>Его занпакто — «<strong>Фортикарас</strong>»: при высвобождении Сзаэль меняет облик и получает возможность создавать копии противников и управлять ими</li>
-<li>Сражался с Ренджи Абараем и капитаном Маюри Куроцучи — именно Маюри в итоге победил его</li>
-<li>Вместе с Нноитрой Гигой участвовал в заговоре против Нелл, из-за которого она лишилась сил и памяти</li>
-<li>Считает себя единственным по-настоящему красивым и совершенным среди всей Эспады, а на остальных смотрит свысока</li>
-</ul></div></div></div>
-<div class="profile" data-name="Яхве" data-faction="quincy" style="--c: 0, 170, 170">
-<div class="card-inner"><div class="card-front"><h2>Яхве</h2><img alt="Яхве" src="images/yhwach.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Яхве - властный, холодный и абсолютно уверенный в себе король квинси, для которого собственная цель важнее любых жертв. Он говорит спокойно и неспешно, потому что привык видеть исход боя заранее, и ни на секунду не сомневается в своей победе.</p><h3>Факты о нём</h3><ul>
-<li>Король квинси и их прародитель, правитель империи квинси, которая вторглась в Общество душ</li>
-<li>Развязал Тысячелетнюю кровавую войну — вторжение квинси в Общество душ</li>
-<li>Его способность — «<strong>Всемогущий</strong>»: он видит все возможные варианты будущего и может менять их</li>
-<li>Каждому из элитных воинов, Штернриттеров, даёт собственную букву-способность — «Шрифт»</li>
-<li>В одной из первых битв войны одерживает победу над капитаном-командующим Ямамото</li>
-<li>Стремится объединить три мира — Общество душ, Уэко Мундо и мир людей, чтобы избавить всех от страха перед смертью</li>
-<li>Считается сильнейшим из всех противников в Bleach: по мощи его превосходит разве что Король душ</li>
-</ul></div></div></div>
-<div class="profile" data-name="Бамбиетта Бастербайн" data-faction="quincy" style="--c: 255, 87, 34">
-<div class="card-inner"><div class="card-front"><h2>Бамбиетта</h2><img alt="Бамбиетта Бастербайн" src="images/bambietta.jpg" loading="lazy"/><span class="flip-hint">нажми, чтобы узнать информацию ↻</span></div><div class="card-back"><p>Бамбиетта Бастербайн - дерзкая, вспыльчивая и жестокая квинси, которая обожает громкие бои и не терпит скуки. Она самоуверенна, любит командовать и получает удовольствие от разрушения.</p><h3>Факты о ней</h3><ul>
-<li>Штернриттер «E» — «<strong>The Explode</strong>» («Взрыв») в армии Яхве, элитный воин Ванденрайха</li>
-<li>Её способность превращает в бомбу всё, во что она вложила рейши: предмет или противник детонирует по её желанию</li>
-<li>Возглавляет «Бамби» — отряд девушек-Штернриттеров, куда входят Лилтотто Лампред, Гизелле Гевелле, Менинас МакАллон и Кэндис Кэтнип</li>
-<li>Её Вольстандиг называется «<strong>Зофиэль</strong>» — в нём она получает крылья и усиливает свои взрывы</li>
-<li>В Обществе душ сражалась с Саджином Комамурой, который ради победы над ней принял человеческий облик</li>
-<li>Проиграв Комамуре, была убита и позже обращена в зомби своей же соратницей Гизелле</li>
-</ul></div></div></div>
-</div>
-<button aria-label="Наверх" class="to-top" id="toTop" type="button">↑</button>
- 
+</header>
+
+<figure class="quote">
+  <blockquote>«Восхищение — чувство, наиболее далёкое от понимания».</blockquote>
+  <figcaption>— Айзен</figcaption>
+</figure>
+
+<main id="catalog">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <input type="search" id="searchInput" class="search" placeholder="Имя или факт" aria-label="Поиск персонажа" autocomplete="off">
+      <button type="button" class="chip chip-fav" data-filter="fav" aria-pressed="false" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.8 12.6a5.2 5.2 0 0 1 7.4-7.3l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.3z"/></svg>
+        <span class="chip-label">Избранное</span>
+        <span class="chip-count" id="favCount">0</span>
+      </button>
+      <select id="sortSelect" aria-label="Сортировка">
+        <option value="default">По порядку</option>
+        <option value="az">Имя (А-Я)</option>
+        <option value="za">Имя (Я-А)</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p id="emptyText"></p>
+    <button type="button" class="btn" id="resetBtn">Показать всех</button>
+  </div>
+</main>
+
+<footer class="footer">Фанатский сайт о персонажах «Bleach». Манга и герои принадлежат Тайто Кубо.</footer>
+
+<dialog class="profile" id="profile" aria-labelledby="profileName">
+  <button type="button" class="profile-close" id="closeBtn" aria-label="Закрыть" autofocus>✕</button>
+  <div class="profile-box" id="profileBox">
+    <div class="profile-photo"><img id="profileImg" alt=""></div>
+    <div class="profile-side">
+      <div class="profile-text" id="profileText">
+        <span class="profile-kanji" id="profileKanji" lang="ja" aria-hidden="true"></span>
+        <h2 id="profileName"></h2>
+        <p class="profile-faction" id="profileFaction"></p>
+        <p id="profileAbout"></p>
+        <h3>Факты</h3>
+        <ul class="facts" id="profileFacts"></ul>
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="action action-icon" id="prevBtn" aria-label="Предыдущий персонаж">‹</button>
+        <button type="button" class="action action-grow" id="profileFav" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.8 12.6a5.2 5.2 0 0 1 7.4-7.3l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.3z"/></svg>
+          <span id="profileFavText">В избранное</span>
+        </button>
+        <button type="button" class="action action-grow" id="shareBtn">Поделиться</button>
+        <button type="button" class="action action-icon" id="nextBtn" aria-label="Следующий персонаж">›</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
 <script>
-const cards = Array.from(document.querySelectorAll('.profile'));
-const defaultOrder = cards.slice();
-const container = document.querySelector('.container');
- 
-cards.forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('flipped');
-  });
-});
- 
-const toTop = document.getElementById('toTop');
-window.addEventListener('scroll', () => {
-  toTop.classList.toggle('visible', window.scrollY > 400);
-});
-toTop.addEventListener('click', () => {
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  window.scrollTo({ top: 0, behavior });
-});
- 
-const searchInput = document.getElementById('searchInput');
-const noResults = document.getElementById('noResults');
-let activeFaction = 'all';
- 
-function applyFilters() {
-  const query = searchInput.value.trim().toLowerCase();
-  let visibleCount = 0;
-  cards.forEach(card => {
-    const matchName = card.dataset.name.toLowerCase().includes(query);
-    const matchFaction = activeFaction === 'all' || card.dataset.faction === activeFaction;
-    const show = matchName && matchFaction;
-    card.classList.toggle('hidden', !show);
-    if (show) visibleCount++;
-  });
-  noResults.hidden = visibleCount !== 0;
+// ================= НАСТРОЙКИ =================
+// Отсюда берутся картинки и ссылки, поэтому всё работает и на CodePen
+const SITE = "https://dima2009pascal-cmd.github.io/bleach-characters/";
+
+const FACTIONS = {
+  shinigami: { label: "Шинигами", kanji: "死" },
+  exiled: { label: "Изгнанники и предатели", kanji: "追" },
+  arrancar: { label: "Арранкары", kanji: "虚" },
+  human: { label: "Люди", kanji: "人" },
+  quincy: { label: "Квинси", kanji: "滅" },
+  visored: { label: "Вайзарды", kanji: "仮" }
+};
+
+// ================= ПЕРСОНАЖИ =================
+// Новый персонаж: загрузи фото images/ID.jpg и добавь такой же блок { ... } в этот список.
+// faction: shinigami, exiled, arrancar, human, quincy или visored
+const CHARACTERS = [
+  {
+    id: "rukia", name: "Рукия Кучики", faction: "shinigami", color: "173, 216, 230",
+    about: "Рукия Кучики — сложный и благородный персонаж, сочетающий скромность, элегантность и внутреннюю силу. Она сдержанная, сильная и дисциплинированная, но порой бывает весёлой и раздражительной.",
+    facts: [
+      "Занпакто — Соде но Шираюки, банкай — «<strong>Хакка но Тогаме</strong>», покрывает всё вокруг сакурами изо льда",
+      "Обожает животных, особенно зайцев — рисовать умеет только их, причём весьма своеобразно, судя по реакции окружающих",
+      "Мой кинн — персонаж, с которым ассоциирую себя сильнее всего среди всех шинигами",
+      "Её банкай способен убить её саму быстрее, чем врага — настолько мощная техника, что обращаться с ней приходится крайне осторожно",
+      "Изначально должна была стать героиней с косой, а не с мечом — такую версию Кубо в итоге отклонил ещё на стадии набросков",
+      "Сестра Хисана вышла замуж за Бьякую и позже погибла от болезни, так и не признавшись мужу, что всю жизнь искала родную сестру",
+    ]
+  },
+  {
+    id: "ichigo", name: "Ичиго Куросаки", faction: "shinigami", color: "255, 165, 0",
+    about: "Ичиго Куросаки — главный герой. Он слегка вспыльчивый и упрямый, но когда его близким угрожает опасность, он никогда не останется в стороне и будет защищать их до последнего.",
+    facts: [
+      "Объединяет в себе силы шинигами, пустого, квинси и фулбрингера",
+      "Его занпакто — «<strong>Зангецу</strong>»; в истинном облике это два клинка разной длины",
+      "Фирменная атака — «<strong>Гэцуга Тэнсё</strong>»: мощная волна духовной энергии, срывающаяся с клинка",
+      "Банкай «<strong>Тэнса Зангецу</strong>» превращает меч в чёрный клинок и резко увеличивает скорость Ичиго",
+      "Может надевать маску пустого, которая на время сильно повышает его силу и скорость",
+      "«<strong>Мугецу</strong>» — последняя форма Гэцуги, которой он победил Айзена ценой своих сил шинигами",
+      "Обладает огромной духовной силой, которую в начале истории почти не умел сдерживать",
+    ]
+  },
+  {
+    id: "orihime", name: "Орихимэ Иноуэ", faction: "human", color: "255, 127, 80",
+    about: "Орихимэ Иноуэ — легкомысленная девушка. Добрая, оптимистичная, независимая и заботливая, с очень развитым воображением.",
+    facts: [
+      "«<strong>Сюн Сюн Рикка</strong>» — главный козырь в бою: шесть духов-фей не лечат раны, а полностью отменяют сам факт повреждения",
+      "Пацифист: ей тяжело смотреть на раненых, даже союзников — искренне мечтает, чтобы конфликты решались без единой драки",
+      "Осталась без родителей — её вырастил старший брат Сора, который позже погиб и на время стал пустым прямо у неё на глазах",
+      "По задумке должна была умереть в начале истории, но автор передумал, и под конец она стала женой Ичиго",
+      "Её лучшая подруга — Тацуки, знавшая о её чувствах к Ичиго ещё до того, как это стало очевидно всем остальным",
+      "Похищена Айзеном из-за «<strong>Соутен Кисшун</strong>» — техники, обращающей время вспять, которую он планировал использовать в своих целях",
+    ]
+  },
+  {
+    id: "chad", name: "Ясутора Садо", faction: "human", color: "210, 105, 30",
+    about: "Ясутора Садо, для друзей просто Чад — молчаливый и спокойный гигант с добрым сердцем. Говорит он мало, зато в трудную минуту всегда оказывается рядом и без лишних слов встаёт на защиту тех, кто ему дорог.",
+    facts: [
+      "Наполовину мексиканец, наполовину японец, а «Чад» — прозвище, под которым его знают друзья",
+      "Один из самых высоких персонажей истории — около двух метров роста, из-за чего выделяется в любой толпе",
+      "Правая рука — «<strong>Бразо Дерече де Хигантэ</strong>» («Рука гиганта»): покрывается бронёй, а главный приём — мощнейший удар «Эль Директо»",
+      "Левая рука — «<strong>Бразо Исьерда дель Диабло</strong>» («Рука дьявола»): чёрная, с золотыми шипами, выпускает разрушительные выстрелы энергии — «Ла Муэрте»",
+      "Очень любит животных и всегда относится к ним с заботой, в том числе к своему попугаю",
+      "Дерётся не ради самой драки, а чтобы защитить друзей, и поэтому долго сдерживает свою силу",
+    ]
+  },
+  {
+    id: "shinji", name: "Шинджи Хирако", faction: "visored", color: "255, 255, 0",
+    title: "окариХ иждниШ",
+    focus: "50% 22%",
+    about: "Шинджи Хирако — харизматичный, легкомысленный и часто комичный персонаж. Он дерзок, любит подшучивать, но при необходимости проявляет мудрость.",
+    facts: [
+      "Капитан 5 отряда «Готей 13» — с этой должности его сместил как раз Айзен, устроив против него заговор",
+      "Его занпакто — «Саканаде», способный менять местами чувства цели, так что верх и низ путаются в один миг",
+      "Он редко высвобождает свой банкай, использует его лишь в самых редких и по-настоящему безвыходных случаях",
+      "Кинн Мирона — ещё один персонаж из личного списка",
+      "По одной из версий, его банкай называется «<strong>Сакашима Екошима Хаппофусараги</strong>» и заставляет врагов драться друг против друга — поэтому Шинджи старается не применять его рядом с союзниками",
+      "Искренне полюбил человеческую культуру конца XX века, живя в изгнании, — увлёкся джазом и до сих пор носит галстуки",
+    ]
+  },
+  {
+    id: "soifon", name: "Сой-Фон", faction: "shinigami", color: "255, 215, 0",
+    about: "Сой-Фон твёрдо верна, решительна и непреклонна в своих убеждениях. Она сдержанная, серьёзная и хладнокровная даже к своим подчинённым. Одержима Йоруичи Шихоин.",
+    facts: [
+      "Её банкай «<strong>Джакухо Райкобен</strong>» превращает руку в подобие пушки — выстрел получается медленным, зато один точный удар пробивает что угодно",
+      "Капитан 2 отряда «Готей 13» и, как и Йоруичи когда-то, по совместительству командующая тайными силами Онмицукидо",
+      "Не любит кошек — иронично, ведь объект её обожания, Йоруичи, регулярно превращается именно в чёрную кошку",
+      "Боготворила Йоруичи, пока та была в Обществе душ; когда Йоруичи покинула его, Сой-Фон восприняла это как предательство",
+      "Самый быстрый капитан в «Готей 13», уступает в скорости разве что своей бывшей наставнице Йоруичи",
+      "Её настоящее имя — Шаолин-Фон; имя «Сой-Фон» она взяла позже, уже будучи в рядах «Готей 13»",
+    ]
+  },
+  {
+    id: "renji", name: "Ренджи Абарай", faction: "shinigami", color: "220, 20, 60",
+    about: "Ренджи Абарай — довольно дерзкий и вспыльчивый шинигами. Обладает твёрдой решимостью и преданностью. Он архетип типичного боевого персонажа со сложным характером.",
+    facts: [
+      "У них с Ичиго на удивление схожий стиль боя — прямолинейный и силовой, об этом в шутку говорил даже Ясутора Садо (Чад)",
+      "Его цель — превзойти по силе Бьякую Кучики, своего капитана, которому он проиграл в самом начале истории и до сих пор не может это забыть",
+      "Лейтенант 6 отряда «Готей 13», служит под началом Бьякуи Кучики, хотя когда-то они были скорее соперниками",
+      "Шикай «Забимару» разделяет занпакто на сегменты, позволяя ему удлиняться и атаковать подобно хлысту",
+      "Истинный банкай — «<strong>Соо Забимару</strong>» — с огромной обезьяньей рукой и змееподобным клинком, одна из самых причудливых форм банкая во всей серии",
+      "Рукия Кучики — его главный мотиватор ещё с детства: ради неё он готов становиться сильнее, даже когда шансов почти нет",
+    ]
+  },
+  {
+    id: "byakuya", name: "Бьякуя Кучики", faction: "shinigami", color: "255, 192, 203",
+    about: "Бьякуя Кучики — часто ведёт себя в аристократической манере, апатичен и невозмутим по отношению к другим. Нередко ставит себя выше остальных, но имеет чувства к дорогим ему людям.",
+    facts: [
+      "Занимает должность капитана 6 отряда «Готей 13» уже более сотни лет, его нынешний лейтенант — Ренджи Абарай",
+      "Шикай «<strong>Сенбонзакура</strong>» (команда «Осыпайся») превращает занпакто в тысячу с лишним смертоносных лезвий, похожих на лепестки сакуры; банкай — «<strong>Сенбонзакура Кагэёси</strong>», где лепестков в разы больше, а главные техники — «Сэнкэй», «Гокэй» и «Хакутэйкэн»",
+      "Бьякуя невероятно быстр, но по чистой скорости всё же уступает и Сой-Фон, и Йоруичи Шихоин",
+      "Однажды принял Рукию в благородную семью Кучики — во многом ради памяти о покойной жене Хисане",
+      "Он 28-й глава благородного клана Кучики, а белые украшения в волосах, кэнсэйкан, — знак главы рода",
+      "Состоит в клубе каллиграфии в качестве председателя — увлечение, разительно контрастирующее с его боевой репутацией",
+    ]
+  },
+  {
+    id: "kyoraku", name: "Шунсуй Кераку", faction: "shinigami", color: "76, 175, 80",
+    about: "Шунсуй Кераку — кажется ленивым и беспечным, но за этим скрывается один из сильнейших капитанов «Готей 13». В бою он хладнокровен, мудр и всегда готов защитить своих союзников.",
+    facts: [
+      "Раньше занимал должность капитана 8 отряда «Готей 13», позже стал капитаном-командующим",
+      "Его занпакто считается одним из самых необычных в сообществе душ",
+      "Его Шикай и Банкай основаны на концепции превращения детских игр в реальность. Если правила игры установлены, их обязаны соблюдать все, включая самого Кераку",
+      "Так же, как и Укитаке, Кераку был учеником Генрюсая Ямамото",
+      "Предпочитает решать конфликты мирным путем",
+      "Не прочь выпить в свободное время",
+    ]
+  },
+  {
+    id: "yoruichi", name: "Йоруичи Шихоин", faction: "exiled", color: "147, 112, 219",
+    about: "Йоруичи Шихоин — дерзкая, уверенная в себе и невероятно харизматичная. Обожает поддразнивать окружающих и держаться легко, но в бою становится собранной и хладнокровной, полагаясь на скорость и голые руки куда больше, чем на занпакто.",
+    facts: [
+      "Бывшая капитан 2 отряда и командующая Онмицукидо — тайной силой «Готей 13»",
+      "Мастер сюмпо — считается самым быстрым бойцом в истории Общества душ",
+      "Занпакто носит с собой, но почти никогда не применяет его в бою — сражается голыми руками",
+      "Фирменная техника — «<strong>Шунко</strong>», сочетание рукопашного боя и кидо",
+      "Умеет превращаться в чёрную кошку",
+      "Была наставницей Сой-Фон в Обществе душ; близкая подруга и союзница Урахары Киске",
+    ]
+  },
+  {
+    id: "aizen", name: "Айзен Соскэ", faction: "exiled", color: "148, 0, 211",
+    about: "Айзен Соскэ — хладнокровный и предельно расчётливый персонаж, который годами скрывал истинные намерения под маской образцового капитана. Говорит спокойно и снисходительно даже в разгар битвы, а любое поражение воспринимает как часть большего замысла.",
+    facts: [
+      "Занпакто «<strong>Кёка Суйгецу</strong>» — полный гипноз: тот, кто хоть раз увидел клинок обнажённым, больше не отличает иллюзию от реальности",
+      "Бывший капитан 5 отряда «Готей 13» — до предательства считался одним из самых уважаемых",
+      "Инсценировал собственную смерть, чтобы скрыть настоящий план",
+      "Внедрил себе в грудь Хогёку — артефакт, стирающий грань между шинигами и пустым",
+      "Обожает чай — пьёт его невозмутимо даже в разгар самых напряжённых моментов",
+      "После поражения от Ичиго приговорён к 20 000 лет заключения в Мукэне — самом глубоком уровне тюрьмы Общества душ",
+    ]
+  },
+  {
+    id: "ishida", name: "Урю Исида", faction: "quincy", color: "0, 255, 255",
+    about: "Урю Исида — гордый, педантичный и очень принципиальный квинси, который поначалу презирает синигами, но постепенно становится одним из самых надёжных союзников Ичиго. Держится холодно и с достоинством, но за этим скрывается глубокая забота о друзьях.",
+    facts: [
+      "Внук Соукена Исиды — квинси, погибшего от пустого на глазах у Урю, пока синигами не успели прийти на помощь; это и породило его неприязнь к ним",
+      "Сложные отношения с отцом Рюкеном — тот считает путь квинси бесполезным и выбрал карьеру врача",
+      "Сражается луком, полностью сформированным из духовной энергии, а не мечом",
+      "В бою с Маюри Куроцучи применил «<strong>Letzt Stil</strong>» — мощнейшую, но нестабильную технику, после которой на время лишился сил",
+      "Позже осваивает «<strong>Vollständig</strong>» — усовершенствованную версию той же идеи, уже без разрушительных последствий",
+      "Прекрасно шьёт — неожиданное хобби для такого серьёзного персонажа",
+    ]
+  },
+  {
+    id: "kenpachi", name: "Кенпачи Зараки", faction: "shinigami", color: "178, 34, 34",
+    about: "Кенпачи Зараки — дикий, свирепый и абсолютно бесстрашный капитан 11 отряда, который живёт ради одного — по-настоящему сильного противника. Груб и прямолинеен, но по-своему предан немногим, кого считает своими.",
+    facts: [
+      "Занпакто «<strong>Нозараши</strong>» — большую часть истории Кенпачи вообще не мог его услышать и сражался только запечатанным клинком",
+      "Особая повязка на правом глазу от 12 отряда специально гасит большую часть его силы — носит добровольно, чтобы бои длились дольше",
+      "Нашёл в Руконгае безымянную девочку и сам назвал её Ячиру, сделав своим лейтенантом",
+      "Позже выясняется, что Ячиру — не просто ребёнок, а живое воплощение духа его же занпакто",
+      "Шрам через лицо и глаз получил ещё ребёнком в поединке с Ретсу Уноханой — та самая схватка впервые подарила ему настоящее удовольствие от боя",
+      "Сражается ради самого боя, а не ради ранга или долга — травмы и смерть считает честной платой за хорошую схватку",
+    ]
+  },
+  {
+    id: "ikkaku", name: "Иккаку Мадарамэ", faction: "shinigami", color: "230, 90, 50",
+    about: "Иккаку Мадарамэ — горячий, прямолинейный и азартный боец, который живёт ради хорошей драки. Он гордый и вспыльчивый, но честный и очень преданный своим людям, а победа ради победы для него ничего не значит, если бой был неинтересным.",
+    facts: [
+      "Третий офицер 11 отряда «Готей 13» — отряда, где ранг определяется исключительно силой в бою",
+      "Беззаветно предан капитану Кенпачи Зараки и считает за честь служить под его началом",
+      "Его лучший друг и постоянный напарник по отряду — Юмичика Аясэгава, с которым они всегда сражаются бок о бок",
+      "Занпакто «<strong>Хозукимару</strong>» в шикае превращается в копьё; команда высвобождения — «Растянись, Хозукимару»",
+      "Банкай — «<strong>Рюмон Хозукимару</strong>», который он применяет в Каракуре против Эдрада Лионеса",
+      "Одним из первых в Обществе душ сошёлся в бою с Ичиго — схватка началась как поединок ради удовольствия и закончилась взаимным уважением",
+    ]
+  },
+  {
+    id: "nel", name: "Нелл", faction: "arrancar", color: "60, 179, 113",
+    focus: "50% 30%",
+    about: "Нелл — в детском облике невероятно игривая, простодушная и добрая, полная противоположность большинству эспады. Во взрослой форме — благородная и рассудительная воительница, которая дерётся только по весомой причине, а не ради удовольствия от убийства.",
+    facts: [
+      "Её полное имя — Неллиель Ту Одельшванк",
+      "Бывшая 3-я Эспада (Терсера) в армии Айзена — редкий случай, когда женщина занимала настолько высокий ранг среди эспады",
+      "Нноитра Гига люто завидовал именно тому, что женщина оказалась сильнее него, и сговорился со Сзаэлем Апорро Гранцем, чтобы устроить на неё засаду",
+      "В той засаде ей раскололи маску и высосали большую часть сил — из-за этого она превратилась в ребёнка и потеряла всю память",
+      "Пеше и Дондочакка, её бывшие подчинённые, с тех пор притворяются её старшими братьями, чтобы защищать её в облике ребёнка",
+      "Полное освобождение называется «<strong>Гамуза</strong>» — возвращает ей взрослую форму, память и полную силу",
+    ]
+  },
+  {
+    id: "toshiro", name: "Тоширо Хицугая", faction: "shinigami", color: "100, 190, 255",
+    about: "Тоширо Хицугая — серьёзный, собранный и вспыльчивый капитан, который выглядит как ребёнок, но держится строже многих взрослых. Он требователен к себе и подчинённым, а за холодностью скрывает заботу о близких.",
+    facts: [
+      "Капитан 10 отряда «Готей 13» — один из самых молодых капитанов в истории, хотя на самом деле он намного старше, чем выглядит",
+      "Его занпакто «<strong>Хёринмару</strong>» — сильнейший ледяной занпакто, принимающий облик ледяного дракона; команда высвобождения — «Сотэн ни дзасэ, Хёринмару»",
+      "Банкай — «<strong>Дайгурэн Хёринмару</strong>»: он обретает крылья, хвост и когти из льда, но изначально сила банкая ограничена по времени. Позже Хицугая достигает совершенной (истинной) формы банкая: она превращает его во взрослого мужчину и многократно усиливает возможности меча",
+      "Хёринмару подчиняет себе погоду: при высвобождении вокруг Хицугаи собираются тучи и резко падает температура, а влага в воздухе превращается в лёд",
+      "Его лейтенант — Рангику Мацумото, любящая отдых и вечно сбегающая от бумаг, так что капитану приходится разбирать документы за двоих",
+      "Болезненно относится к своему росту: любая шутка о нём выводит его из себя",
+    ]
+  },
+  {
+    id: "unohana", name: "Рецу Унохана", faction: "shinigami", color: "220, 110, 140",
+    about: "Рецу Унохана — спокойная, вежливая и невероятно мягкая на вид женщина, которая никогда не повышает голос. За тёплой улыбкой скрывается пугающая сила, о которой знают лишь немногие, а её доброта и хладнокровие в бою одинаково искренни.",
+    facts: [
+      "Капитан 4 отряда «Готей 13», который занимается лечением, и лучший целитель Общества душ — к ней обращаются даже самые закалённые бойцы",
+      "В прошлом носила титул Кенпачи — так называют сильнейшего воина «Готей 13», — то есть была самым опасным бойцом, прежде чем стать целительницей",
+      "Её настоящее имя — Ячиру, а имя «Рецу» она взяла позже",
+      "Её лейтенант — Исане Котэцу, высокая и добродушная девушка, которая во всём следует за капитаном",
+      "Всегда улыбается и говорит мягко, даже когда сердится, и именно поэтому её спокойствие пугает больше любого крика",
+      "Банкай — «<strong>Миназуки</strong>» (пишется другими иероглифами, чем её шикай): занпакто высвобождает густую тёмно-красную жидкость, похожую на кровь, которая при контакте растворяет плоть противника до скелета, а навыки целительницы позволяют ей раз за разом убивать противника и тут же исцелять его на грани жизни и смерти, как в её тренировке с Зараки",
+    ]
+  },
+  {
+    id: "yamamoto", name: "Генрюсай Ямамото", faction: "shinigami", color: "205, 133, 63",
+    about: "Генрюсай Ямамото — суровый, мудрый и непреклонный капитан-командующий, который держит весь «Готей 13» в руках. К врагам он беспощаден, а в вопросах долга не знает исключений, но к подчинённым относится как наставник к ученикам.",
+    facts: [
+      "Капитан-командующий «Готей 13» и капитан 1 отряда — старейший и один из сильнейших шинигами в Обществе душ",
+      "Основал Академию шинигами и воспитал многих будущих капитанов, в том числе Шунсуя Кераку и Укитаке",
+      "Его занпакто «<strong>Рюдзин Дзякка</strong>» — сильнейший огненный занпакто в Обществе душ, способный испепелить всё на своём пути",
+      "Банкай — «<strong>Занка но Тачи</strong>»: вся мощь пламени сжимается внутри клинка, а сам банкай делится на четыре формы. В одной из них тело Ямамото окутывает пламя температурой около 15 миллионов градусов, как у ядра Солнца, и к нему невозможно приблизиться. Но если использовать банкай слишком долго, он начинает разрушать и окружающий мир, и самого Ямамото",
+      "Его лейтенант — Тёдзиро Сасакибэ, верный помощник, который сопровождает его во всех делах",
+      "Владеет всеми четырьмя стилями боя шинигами: фехтованием, рукопашным боем (хакуда), скоростным перемещением (шунпо) и высшей магией кидо, а его духовное давление внушает ужас даже капитанам",
+    ]
+  },
+  {
+    id: "urahara", name: "Киске Урахара", faction: "exiled", color: "165, 205, 80",
+    about: "Киске Урахара — обманчиво беззаботный хозяин магазинчика, который прячет лицо за веером и сыплет шутками, хотя на самом деле остаётся одним из самых умных и опытных бойцов. Он хитёр, расчётлив и почти всегда на шаг опережает врагов.",
+    facts: [
+      "Бывший капитан 12 отряда «Готей 13» и основатель Научно-исследовательского института, где разрабатывали новейшие технологии Общества душ",
+      "Сто с лишним лет назад Айзен подставил его, обвинив в экспериментах над шинигами, и Урахару изгнали из Общества душ вместе с Тессаем Цукабиси",
+      "Создал Хогёку — тот самый артефакт, который позже оказался в груди Айзена",
+      "Держит магазин «Урахара Сётэн» в Каракуре и помогает Ичиго осваивать силы шинигами",
+      "Его занпакто «<strong>Бенихимэ</strong>» («Красная принцесса») скрыт в трости; команда высвобождения — «Проснись, Бенихимэ»",
+      "Банкай — «<strong>Каннонбираки Бенихимэ Аратамэ</strong>»: появляется гигантская женщина с тёмными заплетёнными волосами и руками как у манекена, а сам Урахара сражается мечом шикая. Банкай перекраивает всё, чего касается: рассекает цели как ножом, сшивает и исцеляет (так Урахара восстановил себе глаза) и усиливает вещи. Урахара освоил его всего за три дня",
+    ]
+  },
+  {
+    id: "mayuri", name: "Маюри Куроцучи", faction: "shinigami", color: "218, 165, 32",
+    about: "Маюри Куроцучи — безумный, жестокий и крайне самовлюблённый учёный, для которого любой противник и союзник — лишь материал для эксперимента. Он язвителен и высокомерен, а за страстью к науке скрывается желание доказать своё превосходство над всеми, особенно над Урахарой.",
+    facts: [
+      "Капитан 12 отряда «Готей 13» и директор Научно-исследовательского института, который он возглавил после изгнания Урахары",
+      "Его лейтенант — Нему Куроцучи, созданная им самим искусственная шинигами, которую он считает своим лучшим творением",
+      "Его занпакто «<strong>Асисоги Дзидзо</strong>» в шикае принимает облик золотой фигуры, похожей на младенца, и поражает врагов ядом",
+      "Банкай — «<strong>Конджики Асисоги Дзидзо</strong>»: гигантская золотая статуя-младенец, связанная с его смертоносными ядами",
+      "Сражался с Урю Исидой в Обществе душ и победил Сзаэля Апорро Гранца в Уэко Мундо, превратив бой в научный эксперимент",
+      "Давний соперник Киске Урахары: ненавидит его и стремится превзойти во всём, что касается науки и технологий",
+    ]
+  },
+  {
+    id: "gin", name: "Гин Ичимару", faction: "exiled", color: "192, 192, 192",
+    about: "Гин Ичимару — загадочный и обманчиво добродушный персонаж с вечной хитрой улыбкой на лице и почти всегда прикрытыми глазами. За внешней несерьёзностью скрывается человек, который сто с лишним лет играл роль преданного слуги ради одной-единственной цели.",
+    facts: [
+      "Бывший капитан 3 отряда «Готей 13», его лейтенант — Изуру Кира",
+      "Занпакто «<strong>Синсо</strong>» способен мгновенно удлиняться на огромное расстояние с разрушительной силой удара",
+      "В детстве нашёл в Руконгае избитую и лишённую части души Рангику Мацумото — с тех пор она единственный человек, о ком он искренне заботится",
+      "Узнав, что душу Рангику похитил именно Айзен ради Хогёку, окончил академию синигами всего за год и годами готовил план мести",
+      "Больше века изображал преданного соратника Айзена, тщательно изучая слабости его занпакто",
+      "Попытка убить Айзена провалилась — тот уже успел получить силу Хогёку и пережил удар, ставший бы смертельным для кого угодно другого",
+    ]
+  },
+  {
+    id: "grimmjow", name: "Гриммджоу Джагерджак", faction: "arrancar", color: "30, 144, 255",
+    short: "Гриммджоу",
+    about: "Гриммджоу Джагерджак — свирепый, гордый и бесстрашный арранкар, который воспринимает мир как арену для боя. Он вспыльчив и самоуверен, не терпит приказов и уважает только тех, кто способен его победить.",
+    facts: [
+      "Шестая Эспада (Секста) в армии Айзена и один из самых яростных бойцов среди арранкаров",
+      "Его сильнейшая атака — «<strong>Десгаррон</strong>»: когти начинают светиться, и рассекающим движением он запускает в противника до десяти длинных и острых «когтей» из рейяцу. Мощь атаки такова, что Ичиго мог лишь уклоняться и принимать удары, а в решающий момент смог прорваться только силой воли",
+      "Живёт ради схваток и готов нарушить приказ, лишь бы сразиться с сильным противником",
+      "Главный соперник Ичиго среди арранкаров: они сражаются друг с другом снова и снова",
+      "Его занпакто — «<strong>Пантера</strong>»: при высвобождении он принимает облик хищного зверя с когтями и хвостом",
+      "Выделяется ярко-голубыми волосами и остатком маски в виде челюсти на лице",
+    ]
+  },
+  {
+    id: "ulquiorra", name: "Улькиорра Сифер", faction: "arrancar", color: "0, 230, 118",
+    about: "Улькиорра Сифер — холодный, молчаливый и абсолютно безэмоциональный арранкар, который говорит ровным голосом и почти никогда не меняется в лице. Он предан Айзену и воспринимает всё вокруг с равнодушием, а единственное, чего он не понимает, это человеческое сердце.",
+    facts: [
+      "Четвёртая Эспада (Куатро) в армии Айзена — один из самых преданных ему арранкаров",
+      "Его занпакто — «<strong>Мурсьелаго</strong>» («Летучая мышь»): при высвобождении у Улькиорры вырастают чёрные крылья и появляется рогатый шлем, он становится очень быстрым и может создавать копья из серо — «Ланса дель Релампаго»",
+      "Владеет «<strong>Серо Оскурас</strong>» — чёрным серо, которое считается, возможно, сильнейшей разновидностью серо",
+      "Единственный известный арранкар, который достиг второго этапа высвобождения, «Сегунда Этапа»: о нём не знали ни Айзен, ни остальные Эспады",
+      "Может быстро восстанавливать любую часть тела, кроме мозга и внутренних органов, и при этом не теряет в силе — других арранкаров лишили этой способности ради большей мощи",
+      "По приказу Айзена привёл Орихимэ в Лас-Ночес и держал её там, расспрашивал о том, что такое сердце, а в последние мгновения протягивает к ней руку",
+    ]
+  },
+  {
+    id: "starrk", name: "Койот Старрк", faction: "arrancar", color: "176, 196, 222",
+    about: "Койот Старрк — ленивый, сонный и подчёркнуто равнодушный арранкар, который предпочитает дремать, а не сражаться. Несмотря на это, он сильнейший из Эспады, а за его вечной апатией скрывается глубокое одиночество.",
+    facts: [
+      "Первая Эспада (Примера) в армии Айзена — сильнейший из всех арранкаров Эспады",
+      "Будучи пустым, обладал настолько огромной духовной силой, что одним своим присутствием убивал других пустых, и остался совершенно один",
+      "Чтобы избавиться от одиночества, разделил собственную душу надвое — так появилась Лилинетт Джинджербак, его вторая половина и вечная спутница",
+      "Его занпакто — «<strong>Лос Лобос</strong>» («Волки»): при высвобождении Старрк берёт два пистолета, а Лилинетт становится частью оружия",
+      "Фирменная техника — «<strong>Cero Metralleta</strong>»: он выпускает очередь из множества серо подряд, словно из пулемёта",
+      "В Каракуре сражался с капитанами Шунсуем Кераку и Дзюсиро Укитакэ",
+    ]
+  },
+  {
+    id: "baraggan", name: "Барраган Луизенбарн", faction: "arrancar", color: "170, 150, 190",
+    about: "Барраган Луизенбарн — надменный, властный и вспыльчивый арранкар, бывший король Уэко Мундо. Он считает себя владыкой, перед которым всё рано или поздно обращается в прах, служит Айзену против воли и мечтает ему отомстить.",
+    facts: [
+      "Вторая Эспада (Сегунда) в армии Айзена",
+      "До прихода Айзена правил Уэко Мундо и называл себя его королём",
+      "Олицетворяет аспект смерти — старость: всё, что попадает под его силу, стремительно стареет и разрушается",
+      "Его занпакто — «<strong>Арроганте</strong>» («Высокомерный»): при высвобождении Барраган превращается в скелет с короной, одетый в чёрную мантию",
+      "Самая опасная техника — «<strong>Респира</strong>»: тёмное дыхание смерти, от которого гниёт и рассыпается всё, чего оно коснётся",
+      "В Каракуре бился с Сой-Фон, а погиб, когда Хачиген Ушода переместил часть Респиры внутрь его тела; в последний миг Барраган метнул топор в Айзена",
+    ]
+  },
+  {
+    id: "szayel", name: "Сзаэль Апорро Гранц", faction: "arrancar", color: "255, 105, 180",
+    short: "Сзаэль Апорро",
+    about: "Сзаэль Апорро Гранц — утончённый, изощрённый и крайне самовлюблённый учёный среди арранкаров. Он считает себя воплощением красоты и гениальности, с презрением относится к «грубой» силе и обожает ставить эксперименты на живых противниках.",
+    facts: [
+      "Восьмая Эспада (Октава) в армии Айзена и главный учёный Лас-Ночес",
+      "Выделяется розовыми волосами и очками, а остаток маски у него расположен на лице, как оправа очков",
+      "Его занпакто — «<strong>Фортикарас</strong>»: при высвобождении Сзаэль меняет облик и получает возможность создавать копии противников и управлять ими",
+      "Сражался с Ренджи Абараем и капитаном Маюри Куроцучи — именно Маюри в итоге победил его",
+      "Вместе с Нноитрой Гигой участвовал в заговоре против Нелл, из-за которого она лишилась сил и памяти",
+      "Считает себя единственным по-настоящему красивым и совершенным среди всей Эспады, а на остальных смотрит свысока",
+    ]
+  },
+  {
+    id: "yhwach", name: "Яхве", faction: "quincy", color: "0, 170, 170",
+    focus: "50% 6%",
+    about: "Яхве — властный, холодный и абсолютно уверенный в себе король квинси, для которого собственная цель важнее любых жертв. Он говорит спокойно и неспешно, потому что привык видеть исход боя заранее, и ни на секунду не сомневается в своей победе.",
+    facts: [
+      "Король квинси и их прародитель, правитель империи квинси, которая вторглась в Общество душ",
+      "Развязал Тысячелетнюю кровавую войну — вторжение квинси в Общество душ",
+      "Его способность — «<strong>Всемогущий</strong>»: он видит все возможные варианты будущего и может менять их",
+      "Каждому из элитных воинов, Штернриттеров, даёт собственную букву-способность — «Шрифт»",
+      "В одной из первых битв войны одерживает победу над капитаном-командующим Ямамото",
+      "Стремится объединить три мира — Общество душ, Уэко Мундо и мир людей, чтобы избавить всех от страха перед смертью",
+      "Считается сильнейшим из всех противников в Bleach: по мощи его превосходит разве что Король душ",
+    ]
+  },
+  {
+    id: "bambietta", name: "Бамбиетта Бастербайн", faction: "quincy", color: "255, 87, 34",
+    short: "Бамбиетта",
+    about: "Бамбиетта Бастербайн — дерзкая, вспыльчивая и жестокая квинси, которая обожает громкие бои и не терпит скуки. Она самоуверенна, любит командовать и получает удовольствие от разрушения.",
+    facts: [
+      "Штернриттер «E» — «<strong>The Explode</strong>» («Взрыв») в армии Яхве, элитный воин Ванденрайха",
+      "Её способность превращает в бомбу всё, во что она вложила рейши: предмет или противник детонирует по её желанию",
+      "Возглавляет «Бамби» — отряд девушек-Штернриттеров, куда входят Лилтотто Лампред, Гизелле Гевелле, Менинас МакАллон и Кэндис Кэтнип",
+      "Её Вольстандиг называется «<strong>Зофиэль</strong>» — в нём она получает крылья и усиливает свои взрывы",
+      "В Обществе душ сражалась с Саджином Комамурой, который ради победы над ней принял человеческий облик",
+      "Проиграв Комамуре, была убита и позже обращена в зомби своей же соратницей Гизелле",
+    ]
+  },
+];
+
+// ================= КОД САЙТА (менять не обязательно) =================
+const $ = (selector) => document.querySelector(selector);
+
+// Память браузера иногда недоступна (приватный режим), поэтому через try
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch {} }
+};
+
+const normalize = (text) => text.toLowerCase().replace(/ё/g, 'е').replace(/синигами/g, 'шинигами');
+const byId = new Map(CHARACTERS.map((c) => [c.id, c]));
+const photo = (c) => `${SITE}images/${c.id}.jpg`;
+const searchText = new Map(CHARACTERS.map((c) =>
+  [c.id, normalize([c.about, ...c.facts].join(' ').replace(/<[^>]+>/g, ''))]));
+
+let favorites;
+try {
+  favorites = new Set(JSON.parse(store.get('bleach-favorites') || '[]').filter((id) => byId.has(id)));
+} catch {
+  favorites = new Set();
 }
-searchInput.addEventListener('input', applyFilters);
- 
-const filterButtons = document.querySelectorAll('.filter-btn');
-filterButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeFaction = btn.dataset.filter;
-    filterButtons.forEach(b => b.classList.toggle('active', b === btn));
-    applyFilters();
-  });
-});
- 
-const sortSelect = document.getElementById('sortSelect');
-sortSelect.addEventListener('change', () => {
-  let sorted;
-  if (sortSelect.value === 'az') {
-    sorted = cards.slice().sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru'));
-  } else if (sortSelect.value === 'za') {
-    sorted = cards.slice().sort((a, b) => b.dataset.name.localeCompare(a.dataset.name, 'ru'));
-  } else {
-    sorted = defaultOrder;
+
+const state = { filter: 'all', query: '', sort: 'default' };
+let visible = CHARACTERS; // что сейчас показано на странице
+let navList = CHARACTERS; // по кому листают стрелки в окне
+let current = null;       // персонаж, открытый в окне
+
+const grid = $('#grid');
+const chips = $('#chips');
+const searchInput = $('#searchInput');
+const sortSelect = $('#sortSelect');
+const dialog = $('#profile');
+
+// Чёрный значок на светлом цвете, белый на тёмном
+function textOn(color) {
+  const [r, g, b] = color.split(',').map(Number);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 140 ? '#000' : '#fff';
+}
+
+/* ---------- Карточки и фильтры ---------- */
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.8 12.6a5.2 5.2 0 0 1 7.4-7.3l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.3z"/></svg>';
+
+// Карточки создаются один раз, потом только переставляются и прячутся
+const cards = new Map(CHARACTERS.map((c) => {
+  const faction = FACTIONS[c.faction];
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.style.setProperty('--c', c.color);
+  card.style.setProperty('--on-c', textOn(c.color));
+  card.innerHTML = `
+    <button type="button" class="card-open" data-open="${c.id}">
+      <span class="card-photo"><img src="${photo(c)}" alt="" loading="lazy" style="object-position:${c.focus || 'center'}"></span>
+      <span class="card-name">${c.title || c.short || c.name}</span>
+      <span class="card-faction">${faction.label}</span>
+    </button>
+    <span class="seal" lang="ja" aria-hidden="true">${faction.kanji}</span>
+    <button type="button" class="fav" data-fav="${c.id}" aria-label="В избранное: ${c.name}">${HEART}</button>`;
+  return [c.id, card];
+}));
+grid.append(...cards.values());
+
+const chipList = [
+  ['all', '全', 'Все', CHARACTERS.length],
+  ...Object.entries(FACTIONS).map(([key, f]) =>
+    [key, f.kanji, f.label, CHARACTERS.filter((c) => c.faction === key).length])
+];
+chips.innerHTML = chipList.map(([key, kanji, label, count]) => `
+  <button type="button" class="chip" data-filter="${key}" aria-pressed="${key === 'all'}">
+    <span class="chip-kanji" lang="ja" aria-hidden="true">${kanji}</span>${label}
+    <span class="chip-count">${count}</span>
+  </button>`).join('');
+
+function update() {
+  const inFilter = CHARACTERS.filter((c) =>
+    state.filter === 'all' || (state.filter === 'fav' ? favorites.has(c.id) : c.faction === state.filter));
+
+  // Сначала ищем по имени, а если такого имени нет, то по описаниям и фактам
+  let list = inFilter;
+  let fromFacts = false;
+  if (state.query) {
+    list = inFilter.filter((c) => normalize(c.name).includes(state.query));
+    if (!list.length) {
+      list = inFilter.filter((c) => searchText.get(c.id).includes(state.query));
+      fromFacts = list.length > 0;
+    }
   }
-  sorted.forEach(card => container.appendChild(card));
-});
- 
-const petalsContainer = document.createElement('div');
-petalsContainer.className = 'petals';
-petalsContainer.setAttribute('aria-hidden', 'true');
-document.body.prepend(petalsContainer);
- 
-const PETAL_COUNT = 28;
-for (let i = 0; i < PETAL_COUNT; i++) {
-  const petal = document.createElement('span');
-  petal.className = 'petal';
-  const size = 8 + Math.random() * 10;
-  const left = Math.random() * 100;
-  const duration = 9 + Math.random() * 10;
-  const delay = Math.random() * 15;
-  petal.style.left = left + 'vw';
-  petal.style.width = size + 'px';
-  petal.style.height = size + 'px';
-  petal.style.animationDuration = duration + 's';
-  petal.style.animationDelay = '-' + delay + 's';
-  petalsContainer.appendChild(petal);
+  if (state.sort !== 'default') {
+    const direction = state.sort === 'az' ? 1 : -1;
+    list = [...list].sort((a, b) => direction * a.name.localeCompare(b.name, 'ru'));
+  }
+  visible = list;
+
+  cards.forEach((card) => { card.hidden = true; });
+  list.forEach((c) => {
+    const card = cards.get(c.id);
+    card.hidden = false;
+    grid.append(card);
+  });
+
+  $('#status').textContent = fromFacts ? `Такого имени нет, но это есть в описаниях и фактах. Найдено: ${list.length}` : '';
+  $('#empty').hidden = list.length > 0;
+  $('#emptyText').textContent = state.filter === 'fav' && !favorites.size
+    ? 'В избранном пока пусто. Нажми на сердечко на карточке, и персонаж появится здесь.'
+    : 'Никого не нашлось. Проверь имя или сбрось фильтры.';
 }
+
+function setFilter(filter) {
+  state.filter = filter;
+  document.querySelectorAll('[data-filter]').forEach((chip) =>
+    chip.setAttribute('aria-pressed', chip.dataset.filter === filter));
+  update();
+}
+
+/* ---------- Избранное ---------- */
+function syncFavorites() {
+  cards.forEach((card, id) => card.querySelector('.fav').setAttribute('aria-pressed', favorites.has(id)));
+  $('#favCount').textContent = favorites.size;
+  const isFavorite = current !== null && favorites.has(current.id);
+  $('#profileFav').setAttribute('aria-pressed', isFavorite);
+  $('#profileFavText').textContent = isFavorite ? 'В избранном' : 'В избранное';
+}
+
+function toggleFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  store.set('bleach-favorites', JSON.stringify([...favorites]));
+  syncFavorites();
+  if (state.filter === 'fav') update();
+}
+
+/* ---------- Окно персонажа ---------- */
+function show(c) {
+  current = c;
+  const faction = FACTIONS[c.faction];
+  dialog.style.setProperty('--c', c.color);
+
+  const img = $('#profileImg');
+  img.removeAttribute('src');
+  img.src = photo(c);
+  img.alt = c.name;
+  img.style.objectPosition = c.focus || 'center';
+
+  $('#profileName').textContent = c.title || c.name;
+  $('#profileFaction').textContent = faction.label;
+  $('#profileKanji').textContent = faction.kanji;
+  $('#profileAbout').innerHTML = c.about;
+  $('#profileFacts').innerHTML = c.facts.map((fact) => `<li>${fact}</li>`).join('');
+  $('#shareBtn').textContent = 'Поделиться';
+  $('#profileText').scrollTop = 0;
+  $('#profileBox').scrollTop = 0;
+  syncFavorites();
+
+  // Адрес вида ...#ichigo, чтобы можно было отправить ссылку
+  try { history.replaceState(null, '', '#' + c.id); } catch {}
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  navList = visible.includes(c) ? visible : CHARACTERS;
+  $('#prevBtn').disabled = $('#nextBtn').disabled = navList.length < 2;
+  show(c);
+  if (!dialog.open) dialog.showModal();
+  document.documentElement.classList.add('locked');
+}
+
+function step(direction) {
+  if (navList.length < 2) return;
+  const index = navList.indexOf(current);
+  show(navList[(index + direction + navList.length) % navList.length]);
+}
+
+async function share() {
+  const url = SITE + '#' + current.id;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    navigator.share({ title: current.name, url }).catch(() => {});
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    $('#shareBtn').textContent = 'Скопировано';
+  } catch {
+    prompt('Ссылка на персонажа:', url);
+  }
+}
+
+/* ---------- Кнопки, клавиши, свайпы ---------- */
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+grid.addEventListener('click', (event) => {
+  const fav = event.target.closest('[data-fav]');
+  if (fav) return toggleFavorite(fav.dataset.fav);
+  const card = event.target.closest('[data-open]');
+  if (card) openProfile(card.dataset.open);
+});
+$('.toolbar').addEventListener('click', (event) => {
+  const chip = event.target.closest('[data-filter]');
+  if (chip) setFilter(chip.dataset.filter);
+});
+searchInput.addEventListener('input', () => {
+  state.query = normalize(searchInput.value.trim());
+  update();
+});
+sortSelect.addEventListener('change', () => {
+  state.sort = sortSelect.value;
+  update();
+});
+$('#resetBtn').addEventListener('click', () => {
+  searchInput.value = '';
+  state.query = '';
+  setFilter('all');
+});
+
+$('#browseBtn').addEventListener('click', () => $('#catalog').scrollIntoView({ behavior: smooth() }));
+$('#randomBtn').addEventListener('click', () => {
+  const others = CHARACTERS.filter((c) => c !== current);
+  const pick = others[Math.floor(Math.random() * others.length)];
+  openProfile(pick.id);
+});
+
+$('#closeBtn').addEventListener('click', () => dialog.close());
+$('#prevBtn').addEventListener('click', () => step(-1));
+$('#nextBtn').addEventListener('click', () => step(1));
+$('#profileFav').addEventListener('click', () => toggleFavorite(current.id));
+$('#shareBtn').addEventListener('click', share);
+
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close(); // клик по затемнению
+});
+dialog.addEventListener('close', () => {
+  current = null;
+  document.documentElement.classList.remove('locked');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+});
+dialog.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') step(-1);
+  if (event.key === 'ArrowRight') step(1);
+});
+
+let touchStart = null;
+dialog.addEventListener('touchstart', (event) => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+dialog.addEventListener('touchend', (event) => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  touchStart = null;
+}, { passive: true });
+
+/* ---------- Тема ---------- */
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $('#themeBtn').setAttribute('aria-pressed', theme === 'dark');
+}
+setTheme(store.get('bleach-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  store.set('bleach-theme', next);
+});
+
+/* ---------- Наверх и лепестки ---------- */
+const toTop = $('#toTop');
+addEventListener('scroll', () => toTop.classList.toggle('visible', scrollY > 600), { passive: true });
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: smooth() }));
+
+const petals = document.createElement('div');
+petals.className = 'petals';
+petals.setAttribute('aria-hidden', 'true');
+for (let i = 0; i < 18; i++) {
+  const petal = document.createElement('span');
+  const size = 8 + Math.random() * 8;
+  petal.className = 'petal';
+  petal.style.cssText = `left:${Math.random() * 100}vw; width:${size}px; height:${size}px;` +
+    `animation-duration:${10 + Math.random() * 10}s; animation-delay:-${Math.random() * 15}s`;
+  petals.append(petal);
+}
+document.body.append(petals);
+
+/* ---------- Запуск ---------- */
+function openFromAddress() {
+  const id = location.hash.slice(1);
+  if (byId.has(id)) openProfile(id);
+}
+addEventListener('hashchange', openFromAddress);
+syncFavorites();
+update();
+openFromAddress();
 </script>
 </body>
 </html>
- 
