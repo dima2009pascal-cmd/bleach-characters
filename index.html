@@ -23,6 +23,10 @@
   --mute: #5b5e66;
   --line: #000000;
   --focus: #1a74c4;
+  --slash-core: #0b0b0d;
+  --slash-glow: #e50914;
+  --slash-edge: #e50914;
+  --slash-trail: #c4000c;
   --display: 'Oswald', 'Arial Narrow', sans-serif;
   --body: 'Golos Text', 'Segoe UI', sans-serif;
   --kanji: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
@@ -34,6 +38,10 @@
   --mute: #a6a9b2;
   --line: #45454d;
   --focus: #6cc3ff;
+  --slash-core: #ffffff;
+  --slash-glow: #38bdf8;
+  --slash-edge: #ffffff;
+  --slash-trail: #ffffff;
   color-scheme: dark;
 }
 
@@ -112,6 +120,23 @@ button { cursor: pointer; }
 .chip-fav svg { width: 18px; height: 18px; fill: currentColor; }
 .status { max-width: 1200px; margin: 20px auto 0; padding: 0 24px; color: var(--mute); }
 .status:empty { display: none; }
+
+/* ===== Разрез мечом за карточками ===== */
+.stage { position: relative; isolation: isolate; overflow: hidden; min-height: 80vh; }
+.slash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: clamp(150px, 30vw, 360px);
+  height: 100vh;
+  fill: var(--slash-core);
+  filter: drop-shadow(0 0 10px var(--slash-glow)) drop-shadow(0 0 32px var(--slash-glow));
+  opacity: 0;
+  pointer-events: none;
+}
+.slash path { stroke: var(--slash-edge); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.slash path + path { fill: var(--slash-trail); stroke: none; }
 
 /* ===== Карточки ===== */
 .grid {
@@ -294,11 +319,17 @@ button { cursor: pointer; }
     </div>
     <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
   </div>
+  <div class="stage" id="stage">
+  <svg class="slash" id="slash" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M20 0C240 130 240 470 20 600C150 440 150 160 20 0Z"/>
+    <path d="M10 90C130 200 130 400 10 510C85 390 85 210 10 90Z" opacity=".45"/>
+  </svg>
   <p class="status" id="status" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <p id="emptyText"></p>
     <button type="button" class="btn" id="resetBtn">Показать всех</button>
+  </div>
   </div>
 </main>
 
@@ -803,11 +834,42 @@ function update() {
     : 'Никого не нашлось. Проверь имя или сбрось фильтры.';
 }
 
+// Дуга пролетает по фону, а карточки проявляются следом за ней
+function playSlash() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = $('#stage');
+  const slash = $('#slash');
+  if (!slash.animate) return;
+
+  // Ставим дугу в ту часть списка, которую сейчас видно на экране
+  const box = stage.getBoundingClientRect();
+  slash.style.top = Math.max(0, -box.top) + 'px';
+
+  slash.getAnimations().forEach((animation) => animation.cancel());
+  const width = slash.getBoundingClientRect().width;
+  slash.animate([
+    { transform: `translateX(${-width}px) skewX(-12deg)`, opacity: 0 },
+    { opacity: 1, offset: 0.15 },
+    { opacity: 1, offset: 0.8 },
+    { transform: `translateX(${box.width + width}px) skewX(-12deg)`, opacity: 0 }
+  ], { duration: 800, easing: 'cubic-bezier(.45, .05, .35, 1)' });
+
+  visible.forEach((c) => {
+    const card = cards.get(c.id);
+    card.getAnimations().forEach((animation) => animation.cancel());
+    const x = card.getBoundingClientRect().left - box.left;
+    card.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 280, delay: 180 + (x / box.width) * 420, fill: 'backwards' });
+  });
+}
+
 function setFilter(filter) {
+  const changed = state.filter !== filter;
   state.filter = filter;
   document.querySelectorAll('[data-filter]').forEach((chip) =>
     chip.setAttribute('aria-pressed', chip.dataset.filter === filter));
   update();
+  if (changed) playSlash();
 }
 
 /* ---------- Избранное ---------- */
