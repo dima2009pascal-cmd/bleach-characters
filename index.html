@@ -290,7 +290,17 @@ button { cursor: pointer; }
 .search { flex: 1; min-width: 0; }
 .search, .toolbar select { padding: 10px 14px; border: 2px solid var(--line); border-radius: 0; background: var(--paper); font-size: 16px; }
 .chips-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
-.chips { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px; }
+.chips-wrap { position: relative; flex: 1; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips-arrow { position: absolute; top: 0; height: 40px; width: 52px; padding: 0 4px; border: 0; color: var(--ink); font-size: 2rem; font-weight: 700; line-height: 1; }
+.chips-arrow[hidden] { display: none; }
+.chips-arrow span { display: inline-block; animation: chips-nudge 1.2s ease-in-out infinite; }
+.chips-prev { left: 0; text-align: left; background: linear-gradient(to right, var(--paper) 45%, transparent); }
+.chips-next { right: 0; text-align: right; background: linear-gradient(to left, var(--paper) 45%, transparent); }
+.chips-prev span { --shift: -4px; }
+.chips-next span { --shift: 4px; }
+@keyframes chips-nudge { 50% { transform: translateX(var(--shift)); } }
+@media (prefers-reduced-motion: reduce) { .chips-arrow span { animation: none; } }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 2px solid var(--line); background: transparent; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip-kanji { font: 800 1.1rem/1 var(--kanji); }
@@ -502,7 +512,11 @@ button { cursor: pointer; }
       </select>
     </div>
     <div class="chips-row">
-      <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
+      <div class="chips-wrap">
+        <div class="chips" id="chips" role="group" aria-label="Фильтр по фракциям"></div>
+        <button type="button" class="chips-arrow chips-prev" id="chipsPrev" aria-label="Предыдущие фильтры" hidden><span aria-hidden="true">‹</span></button>
+        <button type="button" class="chips-arrow chips-next" id="chipsNext" aria-label="Ещё фильтры" hidden><span aria-hidden="true">›</span></button>
+      </div>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Тёмная тема" title="Тёмная тема">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
@@ -994,6 +1008,8 @@ let current = null;       // персонаж, открытый в окне
 
 const grid = $('#grid');
 const chips = $('#chips');
+const chipsPrev = $('#chipsPrev');
+const chipsNext = $('#chipsNext');
 const searchInput = $('#searchInput');
 const sortSelect = $('#sortSelect');
 const dialog = $('#profile');
@@ -1191,6 +1207,18 @@ grid.addEventListener('click', (event) => {
   const card = event.target.closest('[data-open]');
   if (card) openProfile(card.dataset.open);
 });
+// стрелки показываются, только когда фильтры не помещаются в строку
+function updateChipArrows() {
+  const max = chips.scrollWidth - chips.clientWidth;
+  chipsPrev.hidden = chips.scrollLeft <= 2;
+  chipsNext.hidden = chips.scrollLeft >= max - 2;
+}
+chipsPrev.addEventListener('click', () => chips.scrollBy({ left: -chips.clientWidth * 0.7, behavior: 'smooth' }));
+chipsNext.addEventListener('click', () => chips.scrollBy({ left: chips.clientWidth * 0.7, behavior: 'smooth' }));
+chips.addEventListener('scroll', updateChipArrows, { passive: true });
+new ResizeObserver(updateChipArrows).observe(chips);
+document.fonts.ready.then(updateChipArrows);
+
 $('.toolbar').addEventListener('click', (event) => {
   const chip = event.target.closest('[data-filter]');
   if (chip) setFilter(chip.dataset.filter);
