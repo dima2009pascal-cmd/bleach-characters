@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE%E8%AD%B7%E5%BB%B7%E5%8D%81%E4%B8%89%E9%9A%8A%E7%80%9E%E9%9C%8A&display=swap">
 <style>
 /* ===== Цвета и шрифты ===== */
 :root {
@@ -53,30 +53,209 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 :root.locked { overflow: hidden; }
 
-/* ===== Первый экран ===== */
+/* ===== Первый экран (шапка в аниме-стиле) ===== */
 .hero {
+  --cast-h: clamp(220px, 38vh, 380px);  /* высота полосы с персонажами */
+  --hero-ink: #000;                     /* цвет названия */
+  --hero-edge: #fff;                    /* тень названия */
   position: relative;
-  min-height: min(86vh, 780px);
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100vh, 900px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(56px, 10vh, 112px) 20px 40px;
-  background: #9fd2f3 url("https://dima2009pascal-cmd.github.io/bleach-characters/seretei.png") center bottom / cover no-repeat;
+  padding-top: clamp(24px, 4.5vh, 64px);
   border-bottom: 3px solid var(--line);
-  color: #000;
+  color: var(--hero-ink);
   text-align: center;
 }
-:root[data-theme="dark"] .hero {
-  background-color: #2b3866;
-  background-blend-mode: multiply;
-  color: #fff;
+:root[data-theme="dark"] .hero { --hero-ink: #fff; --hero-edge: #000; }
+
+/* фон с Сэйрэйтэем и линии скорости поверх него */
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0 0 calc(var(--cast-h) - 8px); pointer-events: none; }
+.hero::before { z-index: -2; background: #9fd2f3 url("https://dima2009pascal-cmd.github.io/bleach-characters/seretei.png") center bottom / cover no-repeat; }
+:root[data-theme="dark"] .hero::before { background-color: #2b3866; background-blend-mode: multiply; }
+.hero::after {
+  z-index: -1;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 32%, transparent 0 5deg, rgba(255, 255, 255, .8) 5.3deg, transparent 5.6deg 9deg),
+    repeating-conic-gradient(from 3deg at 50% 32%, transparent 0 11deg, rgba(255, 255, 255, .65) 11.6deg, transparent 12.2deg 13deg);
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 32%, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 65% 65% at 50% 32%, transparent 45%, #000 100%);
 }
+:root[data-theme="dark"] .hero::after { opacity: .45; }
+
+/* название, разрубленное мечом */
 .hero-title { margin: 0; }
-.hero-mark { display: block; font: 700 clamp(5rem, 19vw, 14rem)/1 var(--display); letter-spacing: 0.02em; }
-.hero-sub { display: block; font: 500 clamp(1.05rem, 2.4vw, 1.5rem)/1.4 var(--body); }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.hero-mark {
+  position: relative;
+  display: block;
+  font: 700 clamp(5rem, min(21vw, 23vh), 12rem)/1.08 var(--display);
+  letter-spacing: .02em;
+  color: transparent;  /* сам текст не виден, вместо него две половинки */
+  animation: mark-in .4s .2s cubic-bezier(.2, .9, .3, 1.2) backwards;
+}
+.hero-mark::before, .hero-mark::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  color: var(--hero-ink);
+  text-shadow: .03em .03em 0 var(--hero-edge);
+  animation: cut-apart .2s .95s ease-out backwards;
+}
+.hero-mark::before { clip-path: polygon(-5% -5%, 105% -5%, 105% 36%, -5% 66%); transform: translate(.035em, -.016em); }
+.hero-mark::after  { clip-path: polygon(-5% 66%, 105% 36%, 105% 110%, -5% 110%); transform: translate(-.035em, .016em); }
+.hero-cut {
+  position: absolute;
+  z-index: 1;
+  inset: 0 -9%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px var(--slash-glow)) drop-shadow(0 0 16px var(--slash-glow));
+  animation: cut-sweep .2s .8s ease-in backwards;
+}
+.hero-cut::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--slash-core);
+  clip-path: polygon(0 67%, 50% 49.7%, 100% 35%, 50% 52.3%);
+}
+.hero-sub {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 20px;
+  background: var(--hero-ink);
+  color: var(--hero-edge);
+  font: 500 clamp(.95rem, 2vw, 1.3rem)/1.4 var(--body);
+  transform: skewX(-9deg);
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
 .btn { border: 2px solid #000; background: #fff; color: #000; padding: 11px 22px; font-weight: 700; transition: transform .15s, box-shadow .15s; }
 .btn-solid { background: #000; color: #fff; }
+
+/* вертикальные надписи по бокам */
+.tategaki {
+  position: absolute;
+  top: 36px;
+  padding: 16px 8px;
+  writing-mode: vertical-rl;
+  border: 2px solid #fff;
+  outline: 2px solid #000;
+  background: #000;
+  color: #fff;
+  font: 800 clamp(1.2rem, 2.2vw, 1.9rem)/1.2 var(--kanji);
+  letter-spacing: .14em;
+  animation: banner-in .5s .35s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.tategaki-left { left: clamp(14px, 3vw, 44px); }
+.tategaki-right { right: clamp(14px, 3vw, 44px); }
+
+/* персонажи полосами, как кадры манги */
+.cast {
+  display: flex;
+  gap: 6px;
+  width: calc(100% + 60px);  /* чуть шире экрана, чтобы по краям не было дыр */
+  height: var(--cast-h);
+  margin-top: auto;
+  padding-top: 6px;
+}
+.cast-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 3px solid #000;
+  border-bottom: 0;
+  background: #000;
+  color: #fff;
+  transform: skewX(-8deg);
+  transition: flex-grow .35s ease, box-shadow .25s, border-color .25s;
+  animation: cast-in .55s calc(.1s + var(--i) * .09s) cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.cast-item img {
+  position: absolute;
+  top: 0;
+  left: -32px;
+  width: calc(100% + 64px);
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(8deg);
+  filter: grayscale(1) contrast(1.15);
+  transition: filter .3s;
+}
+.cast-item::after {  /* точки, как на печатной манге */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(0, 0, 0, .4) 1px, transparent 1.6px) 0 0 / 5px 5px;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.cast-name {
+  position: absolute;
+  z-index: 1;
+  right: -20px;
+  bottom: 0;
+  left: -20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(0, 0, 0, .86);
+  font: 500 clamp(.95rem, 1.5vw, 1.2rem)/1.2 var(--display);
+  white-space: nowrap;
+  transform: skewX(8deg);
+}
+.cast-name b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #fff;
+  background: rgb(var(--c));
+  color: var(--on-c);
+  font: 800 1rem/1 var(--kanji);
+}
+.cast-item:first-child .cast-name { padding-left: 72px; }  /* первая полоса чуть уходит за край */
+.cast-item:focus-visible { flex-grow: 1.8; }
+.cast-item:focus-visible img { filter: none; }
+
+@media (hover: hover) {
+  .cast-item:hover { z-index: 1; flex-grow: 1.8; border-color: rgb(var(--c)); box-shadow: 0 0 24px 4px rgba(var(--c), .8); }
+  .cast-item:hover img { filter: none; }
+  .cast-item:hover::after { opacity: 0; }
+}
+@media (hover: none) {  /* на телефоне наведения нет, поэтому сразу в цвете */
+  .cast-item img { filter: none; }
+  .cast-item::after { opacity: 0; }
+}
+@media (max-width: 900px) {  /* узкий экран: вместо имён только значки */
+  .tategaki { display: none; }
+  .cast-name span { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { --cast-h: 210px; }
+  .cast { gap: 3px; width: calc(100% + 40px); }
+  .cast-item { border-width: 2px 2px 0; }
+  .cast-item img { left: -18px; width: calc(100% + 36px); }
+  .cast-name { padding: 6px 20px; }
+  .cast-item:first-child .cast-name { padding-left: 54px; }
+  .hero-cut { filter: drop-shadow(0 0 4px var(--slash-glow)) drop-shadow(0 0 9px var(--slash-glow)); }
+}
+
+@keyframes mark-in { from { opacity: 0; transform: scale(1.3); } }
+@keyframes cut-apart { from { transform: none; } }
+@keyframes cut-sweep { from { clip-path: inset(-60px 100% -60px -60px); } to { clip-path: inset(-60px -60px -60px -60px); } }
+@keyframes banner-in { from { transform: translateY(-130%); } }
+@keyframes cast-in { from { translate: 0 105%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::before, .hero *::after { animation: none !important; }
+}
 
 .theme-btn {
   flex: none;
@@ -288,14 +467,17 @@ button { cursor: pointer; }
 </head><body>
 
 <header class="hero">
+  <span class="tategaki tategaki-left" lang="ja" aria-hidden="true">護廷十三隊</span>
+  <span class="tategaki tategaki-right" lang="ja" aria-hidden="true">瀞霊廷</span>
   <h1 class="hero-title">
-    <span class="hero-mark">BLEACH</span>
+    <span class="hero-mark" data-text="BLEACH">BLEACH<span class="hero-cut" aria-hidden="true"></span></span>
     <span class="hero-sub">Персонажи и факты о них</span>
   </h1>
   <div class="hero-actions">
     <button type="button" class="btn btn-solid" id="browseBtn">Смотреть персонажей</button>
     <button type="button" class="btn" id="randomBtn">Случайный персонаж</button>
   </div>
+  <div class="cast" id="cast"></div>
 </header>
 
 <figure class="quote">
@@ -1119,6 +1301,30 @@ cards.forEach((card) => {
     card.style.removeProperty('--rx');
     card.style.removeProperty('--ry');
   });
+});
+
+/* ---------- Персонажи в шапке ---------- */
+// Кто стоит в шапке: id и где на картинке лицо (по горизонтали и по вертикали).
+// Хочешь других героев — меняй строки здесь.
+const HERO_CAST = [
+  ['aizen', '28% 40%'],
+  ['rukia', '34% 25%'],
+  ['ichigo', '41% 0%'],
+  ['byakuya', '45% 25%'],
+  ['ulquiorra', '47% 30%'],
+];
+const cast = $('#cast');
+cast.innerHTML = HERO_CAST.filter(([id]) => byId.has(id)).map(([id, focus], i) => {
+  const c = byId.get(id);
+  return `
+    <button type="button" class="cast-item" data-open="${id}" aria-label="${c.name}" style="--i:${i}; --c:${c.color}; --on-c:${textOn(c.color)}">
+      <img src="${photo(c)}" alt="" style="object-position:${focus}">
+      <span class="cast-name"><b lang="ja" aria-hidden="true">${FACTIONS[c.faction].kanji}</b><span>${c.title || c.short || c.name}</span></span>
+    </button>`;
+}).join('');
+cast.addEventListener('click', (event) => {
+  const item = event.target.closest('[data-open]');
+  if (item) openProfile(item.dataset.open);
 });
 </script>
 </body>
