@@ -474,8 +474,49 @@ button { cursor: pointer; }
   .petals { display: none; }
   *, *::before, *::after { transition: none !important; }
 }
+/* ===== Фон страницы в духе Bleach ===== */
+body::before {  /* светлая тема: Общество душ */
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, .15), rgba(255, 255, 255, .15)),
+    url("https://dima2009pascal-cmd.github.io/bleach-characters/seretei.png") center bottom / cover no-repeat;
+}
+:root[data-theme="dark"] body::before {  /* тёмная тема: Уэко Мундо */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 400'%3E%3Cg fill='none' stroke='%23e6e9f5' stroke-linecap='round'%3E%3Cpath stroke-width='9' d='M62 400C70 330 58 270 72 200S66 90 84 20'/%3E%3Cpath stroke-width='5' d='M66 290C40 265 36 225 12 205M70 220c34-20 40-60 74-78M70 140C45 120 46 88 24 66'/%3E%3Cpath stroke-width='3' d='M36 232 8 234M118 176l34 4M46 104 12 110M76 80c24-14 28-36 50-44'/%3E%3C/g%3E%3C/svg%3E") left 8px bottom 40px / clamp(70px, 10vw, 170px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 400'%3E%3Cg fill='none' stroke='%23e6e9f5' stroke-linecap='round'%3E%3Cpath stroke-width='9' d='M62 400C70 330 58 270 72 200S66 90 84 20'/%3E%3Cpath stroke-width='5' d='M66 290C40 265 36 225 12 205M70 220c34-20 40-60 74-78M70 140C45 120 46 88 24 66'/%3E%3Cpath stroke-width='3' d='M36 232 8 234M118 176l34 4M46 104 12 110M76 80c24-14 28-36 50-44'/%3E%3C/g%3E%3C/svg%3E") right 6px bottom 70px / clamp(55px, 8vw, 135px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260'%3E%3Cpath fill='%236d7390' d='M0 150C200 60 360 90 540 140S900 90 1080 75s270 30 360 55V260H0Z'/%3E%3Cpath fill='%23c9cddd' d='M0 205C170 150 340 140 560 205c150 40 300-25 460-55 170-30 290 20 420 45v65H0Z'/%3E%3C/svg%3E") center bottom / max(100%, 900px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath fill='%23f4f6ff' d='M70 6C38 8 12 37 12 70s26 60 60 62c25 1 46-12 56-32-10 7-22 11-35 11-30 0-54-24-54-54 0-22 12-41 31-51Z'/%3E%3C/svg%3E") right .5% top 34% / clamp(70px, 7vw, 150px) auto no-repeat,
+    radial-gradient(1px 1px at 30px 40px, #fff, transparent) 0 0 / 190px 170px,
+    radial-gradient(1px 1px at 120px 110px, #aab, transparent) 0 0 / 230px 210px,
+    linear-gradient(#03040a, #101634 60%, #2a2f55);
+}
+.status, .footer, .empty { background: var(--paper); color: var(--ink); }
+.status { width: fit-content; padding: 4px 12px; border: 2px solid var(--line); }
+.empty { margin-top: 32px; margin-bottom: 64px; padding-bottom: 48px; border: 2px solid var(--line); }
+
+/* Адские бабочки */
+.butterflies { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+.butterflies span { position: absolute; bottom: -40px; opacity: 0; animation: flutter linear infinite; }
+.butterflies svg { display: block; width: 100%; overflow: visible; fill: #07060c; stroke: #a66bff; stroke-width: 1.2; filter: drop-shadow(0 0 5px rgba(166, 107, 255, .9)); }
+.butterflies .wing { transform-origin: 20px 16px; animation: flap .45s ease-in-out infinite alternate; }
+@keyframes flap { to { transform: scaleX(.35); } }
+@keyframes flutter {
+  0%   { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
+  10%  { opacity: 1; }
+  35%  { transform: translate(40px, -38vh) rotate(12deg); }
+  65%  { transform: translate(-30px, -72vh) rotate(-12deg); }
+  90%  { opacity: 1; }
+  100% { transform: translate(25px, -112vh) rotate(8deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .butterflies { display: none; } }
 </style>
 </head><body>
+<div class="butterflies" aria-hidden="true"><span style="left:4%;width:26px;animation-duration:19s;animation-delay:0s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span><span style="left:93%;width:32px;animation-duration:23s;animation-delay:-7s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span><span style="left:16%;width:20px;animation-duration:27s;animation-delay:-15s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span><span style="left:80%;width:24px;animation-duration:21s;animation-delay:-3s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span><span style="left:50%;width:18px;animation-duration:31s;animation-delay:-22s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span><span style="left:97%;width:22px;animation-duration:25s;animation-delay:-18s"><svg viewBox='0 0 40 32'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g><g transform='matrix(-1 0 0 1 40 0)'><g class='wing'><path d='M20 16C15 4 4 0 2 5s2 12 8 13c-5 2-6 8-3 11s10-3 13-13Z'/></g></g><path d='M20 9v18M20 10l-4-7M20 10l4-7'/></svg></span></div>
 
 <header class="hero">
   <span class="tategaki tategaki-left" lang="ja" aria-hidden="true">護廷十三隊</span>
