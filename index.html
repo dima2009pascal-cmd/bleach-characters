@@ -551,6 +551,54 @@ button { cursor: pointer; }
   .petals { display: none; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ===== Исправления для телефонов ===== */
+/* кнопки в окне момента всегда на виду */
+.moment-text { padding-bottom: 0; }
+.moment-actions { position: sticky; bottom: 0; margin-top: 8px; padding: 8px 0 14px; background: var(--paper); }
+
+/* узкие экраны: чтобы влезала подсказка в поиске */
+@media (max-width: 389px) {
+  .toolbar { padding: 10px; }
+  .toolbar-row { gap: 6px; }
+  .toolbar .search { padding-left: 6px; padding-right: 2px; }
+  .search::placeholder { font-size: .8125rem; }
+  .toolbar select { max-width: 126px; padding-left: 4px; padding-right: 0; }
+  .toolbar .chip-fav { padding: 5px 7px; gap: 5px; }
+}
+
+/* самые узкие (320px): чтобы стрелка «›» в окне персонажа не уезжала за край */
+@media (max-width: 344px) {
+  .profile-actions { gap: 4px; padding: 8px 6px; }
+  .profile-actions .action { gap: 5px; padding: 4px; font-size: .8125rem; }
+  .profile-actions .action-icon { width: 36px; padding: 0 0 4px; font-size: 1.8rem; }
+  .profile-actions .action svg { width: 16px; height: 16px; }
+}
+
+/* телефон боком */
+@media (max-height: 500px) and (min-width: 600px) and (pointer: coarse) {
+  .toolbar { display: flex; gap: 10px; padding: 8px 14px; }
+  .toolbar-row { flex: 1.3; min-width: 0; gap: 6px; }
+  .chips-row { flex: 1; min-width: 0; margin-top: 0; align-items: center; }
+  .toolbar .search { padding-left: 8px; padding-right: 4px; }
+  .toolbar select { max-width: 126px; padding-left: 6px; padding-right: 2px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chip-fav .chip-label { display: none; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .moment[open] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 24px); overflow: hidden; }
+  .moment-photo { min-height: 0; border-bottom: 0; border-right: 6px solid rgb(var(--c)); }
+  .moment-photo img { max-height: calc(100dvh - 30px); }
+  .moment-text { min-height: 0; overflow-y: auto; }
+  .moment-where, .moment h2 { padding-right: 52px; }
+}
+
+/* сердечко легче нажать пальцем (выглядит так же) */
+.fav::after { content: ''; position: absolute; inset: -8px; }
+
+/* подсказка, что кадры в шапке нажимаются (только на телефоне) */
+@media (hover: none) {
+  .hero-actions::after { content: 'Нажми на кадр внизу ↓'; flex-basis: 100%; font-size: .875rem; font-weight: 700; text-shadow: 0 0 4px var(--hero-edge), 0 0 4px var(--hero-edge), 0 0 8px var(--hero-edge); }
+}
 </style>
 </head><body>
 
@@ -1564,6 +1612,19 @@ momentBox.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') openMoment(momentIndex - 1);
   if (event.key === 'ArrowRight') openMoment(momentIndex + 1);
 });
+
+/* ---------- Список с начала ---------- */
+// после фильтра, поиска или сортировки показываем список с начала
+{
+  const bar = document.querySelector('.toolbar');
+  const toListStart = () => {
+    const shift = document.querySelector('#stage').getBoundingClientRect().top - bar.offsetHeight;
+    if (shift < 0) scrollBy({ top: shift, behavior: 'instant' });
+  };
+  bar.addEventListener('click', (e) => { if (e.target.closest('[data-filter]')) toListStart(); }, true);
+  bar.addEventListener('input', toListStart, true);
+  bar.addEventListener('change', toListStart, true);
+}
 </script>
 </body>
 </html>
