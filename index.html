@@ -206,6 +206,8 @@ button { cursor: pointer; }
   justify-content: center;
   gap: 8px;
   padding: 8px 20px;
+  border-top: 3px solid transparent;
+  transition: border-color .25s;
   background: rgba(0, 0, 0, .86);
   font: 500 clamp(.95rem, 1.5vw, 1.2rem)/1.2 var(--display);
   white-space: nowrap;
@@ -218,17 +220,16 @@ button { cursor: pointer; }
   width: 28px;
   height: 28px;
   border: 1px solid #fff;
-  background: rgb(var(--c));
-  color: var(--on-c);
+  background: #000;
+  color: #fff;
   font: 800 1rem/1 var(--kanji);
+  transition: background-color .25s, color .25s;
 }
 .cast-item:first-child .cast-name { padding-left: 72px; }  /* первая полоса чуть уходит за край */
 .cast-item:last-child { flex-grow: 1.35; }  /* в последнем кадре двое, ему нужно больше места */
 .cast-item:last-child .cast-name { padding-right: 52px; }
 .cast-item:last-child img { width: calc(100% + 8px); }  /* правый край уходит за экран, туда картинку не растягиваем */
-/* рамка моментов в цвет разреза: красная на светлой теме, синяя на тёмной */
-.cast-item { --c: 229, 9, 20; --on-c: #fff; }
-:root[data-theme="dark"] .cast-item { --c: 56, 189, 248; --on-c: #000; }
+/* свой цвет у каждого момента задаётся в списке MOMENTS (поле color), загорается при наведении */
 /* пока фото не загружено, вместо него большой иероглиф */
 .cast-item.no-photo { background: #141417; }
 .cast-item.no-photo img { display: none; }
@@ -243,15 +244,22 @@ button { cursor: pointer; }
   opacity: .35;
   transform: skewX(8deg);
 }
-.cast-item:focus-visible { flex-grow: 1.8; }
+.cast-item:focus-visible { flex-grow: 1.8; border-color: rgb(var(--c)); box-shadow: 0 0 24px 4px rgba(var(--c), .8); }
+.cast-item:focus-visible .cast-name { border-top-color: rgb(var(--c)); }
+.cast-item:focus-visible .cast-name b { background: rgb(var(--c)); color: var(--on-c); }
 .cast-item:focus-visible img { filter: none; }
 
 @media (hover: hover) {
   .cast-item:hover { z-index: 1; flex-grow: 1.8; border-color: rgb(var(--c)); box-shadow: 0 0 24px 4px rgba(var(--c), .8); }
   .cast-item:hover img { filter: none; }
+  .cast-item:hover .cast-name { border-top-color: rgb(var(--c)); }
+  .cast-item:hover .cast-name b { background: rgb(var(--c)); color: var(--on-c); }
   .cast-item:hover::after { opacity: 0; }
 }
 @media (hover: none) {  /* на телефоне наведения нет, поэтому сразу в цвете */
+  .cast-item { border-color: rgb(var(--c)); }
+  .cast-name { border-top-color: rgb(var(--c)); }
+  .cast-name b { background: rgb(var(--c)); color: var(--on-c); }
   .cast-item img { filter: none; }
   .cast-item::after { opacity: 0; }
 }
@@ -465,9 +473,9 @@ button { cursor: pointer; }
 .profile-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 2px solid #000; background: #fff; color: #000; font-size: 1.2rem; }
 
 /* ===== Окно момента из манги ===== */
-.moment { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; border: 3px solid var(--line); background: var(--paper); color: var(--ink); }
+.moment { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; border: 3px solid rgb(var(--c)); box-shadow: 0 0 32px 4px rgba(var(--c), .55); background: var(--paper); color: var(--ink); }
 .moment::backdrop { background: rgba(0, 0, 0, .85); }
-.moment-photo { display: grid; place-items: center; min-height: 240px; background: #000; }
+.moment-photo { display: grid; place-items: center; min-height: 240px; background: #000; border-bottom: 6px solid rgb(var(--c)); }
 .moment-photo img { display: block; width: 100%; max-height: 64vh; max-height: 64dvh; object-fit: contain; }  /* кадр виден целиком */
 .moment-empty { color: #fff; font: 800 8rem/1 var(--kanji); opacity: .35; }
 .moment-text { padding: 18px 20px 14px; }
@@ -1440,29 +1448,35 @@ cards.forEach((card) => {
 // Фото лежат в images/ под именами moment1 … moment5 (jpg, png, jpeg или webp).
 // label — подпись на полосе, hero — чей профиль открывает кнопка в окне,
 // focus — какая точка картинки остаётся в кадре полосы (по горизонтали и вертикали),
-// focusSm — то же для телефона, где полосы узкие (если не указано, берётся focus).
+// focusSm — то же для телефона, где полосы узкие (если не указано, берётся focus),
+// color — цвет момента (R, G, B), onColor — цвет иероглифа на этом фоне.
 const MOMENTS = [
   {
+    color: '200, 16, 46', onColor: '#fff',  // алый, как последняя Гэцуга
     file: 'moment1', kanji: '月', label: 'Мугецу', focus: '50% 18%', hero: 'ichigo',
     title: 'Последняя Гэцуга Тэнсё', where: 'Финальная битва с Айзеном · глава 420',
     text: 'Ичиго принимает последнюю форму Гэцуги, сам становясь ею. Удар «Мугецу» побеждает Айзена, но стоит Ичиго всех его сил шинигами.',
   },
   {
+    color: '70, 130, 190', onColor: '#fff',  // холодный синий дождя
     file: 'moment2', kanji: '雨', label: 'Под дождём', focus: '42% 10%', focusSm: '75% 10%', hero: 'ichigo',
     title: '«Спаси Общество душ»', where: 'Тысячелетняя кровавая война · глава 512',
     text: 'Вырвавшись из тюрьмы квинси, Ичиго добирается до Общества душ, где капитаны уже разбиты. Тяжело раненный Бьякуя, забыв о гордости, просит его спасти Общество душ.',
   },
   {
+    color: '148, 0, 211', onColor: '#fff',  // фиолетовый Айзена и Курохицуги
     file: 'moment3', kanji: '座', label: 'Айзен в кресле', focus: '50% 28%', hero: 'aizen',
     title: 'Айзену не нужно вставать', where: 'Тысячелетняя кровавая война · глава 622',
     text: 'Шунсуй Кераку выпускает Айзена из Мукэна, но снимает лишь часть печатей. Даже прикованный к креслу, тот обрушивает «Курохицуги», хадо № 90.',
   },
   {
+    color: '255, 106, 0', onColor: '#000',  // пламя Рюдзин Дзякки
     file: 'moment4', kanji: '炎', label: 'Рюдзин Дзякка', focus: '47% 25%', hero: 'yamamoto',
     title: 'Пламя командующего', where: 'Генрюсай Ямамото и его занпакто',
     text: 'Ямамото выходит из огненного кольца с клинком в руке. Его «Рюдзин Дзякка» — сильнейший огненный занпакто в Обществе душ, способный испепелить всё на своём пути.',
   },
   {
+    color: '0, 170, 170', onColor: '#000',  // бирюзовый, как у Яхве
     file: 'moment5', kanji: '戦', label: 'Против Яхве', focus: '70% 22%', focusSm: '92% 22%', hero: 'yhwach',
     title: 'Айзен против Яхве', where: 'Тысячелетняя кровавая война · финальная битва',
     text: 'Бывший предатель выступает против короля квинси на одной стороне с шинигами. Его внезапная атака становится частью схватки, которую завершает удар Ичиго.',
@@ -1483,7 +1497,7 @@ function findPhoto(file, i = 0) {
 
 const cast = $('#cast');
 cast.innerHTML = MOMENTS.map((m, i) => `
-  <button type="button" class="cast-item" data-moment="${i}" data-kanji="${m.kanji}" aria-label="${m.title}" style="--i:${i}">
+  <button type="button" class="cast-item" data-moment="${i}" data-kanji="${m.kanji}" aria-label="${m.title}" style="--i:${i}; --c:${m.color}; --on-c:${m.onColor}">
     <img alt="" style="--focus:${m.focus}; --focus-sm:${m.focusSm || m.focus}">
     <span class="cast-name"><b lang="ja" aria-hidden="true">${m.kanji}</b><span>${m.label}</span></span>
   </button>`).join('');
@@ -1505,6 +1519,7 @@ function openMoment(index) {
   const m = MOMENTS[momentIndex];
   const img = $('#momentImg');
   const empty = $('#momentEmpty');
+  momentBox.style.setProperty('--c', m.color);
   img.removeAttribute('src');
   img.hidden = true;
   empty.hidden = false;
