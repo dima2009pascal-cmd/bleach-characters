@@ -1088,7 +1088,7 @@ const chipList = [
 ];
 chips.innerHTML = chipList.map(([key, kanji, label, count, color]) => `
   <button type="button" class="chip" data-filter="${key}" aria-pressed="${key === 'all'}">
-    <span class="chip-kanji" lang="ja" aria-hidden="true"${color ? ` style="color: rgb(${color})"` : ''}>${kanji}</span>${label}
+    <span class="chip-kanji" lang="ja" aria-hidden="true">${kanji}</span>${label}
     <span class="chip-count">${count}</span>
   </button>`).join('');
 
