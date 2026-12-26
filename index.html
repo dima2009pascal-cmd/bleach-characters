@@ -305,7 +305,7 @@ button { cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip-kanji { font: 800 1.1rem/1 var(--kanji); }
 .chip-count { font-size: .8125rem; opacity: .65; }
-.chip-fav svg { width: 18px; height: 18px; fill: currentColor; }
+.chip-fav svg { width: 18px; height: 18px; fill: #e11d34; }
 .status { max-width: 1200px; margin: 20px auto 0; padding: 0 24px; color: var(--mute); }
 .status:empty { display: none; }
 
@@ -610,12 +610,12 @@ button { cursor: pointer; }
 const SITE = "https://dima2009pascal-cmd.github.io/bleach-characters/";
 
 const FACTIONS = {
-  shinigami: { label: "Шинигами", kanji: "死" },
-  exiled: { label: "Изгнанники и предатели", kanji: "追" },
-  arrancar: { label: "Арранкары", kanji: "虚" },
-  human: { label: "Люди", kanji: "人" },
-  quincy: { label: "Квинси", kanji: "滅" },
-  visored: { label: "Вайзарды", kanji: "仮" }
+  shinigami: { label: "Шинигами", kanji: "死", color: "88, 101, 242" },
+  exiled: { label: "Изгнанники и предатели", kanji: "追", color: "143, 122, 0" },
+  arrancar: { label: "Арранкары", kanji: "虚", color: "192, 38, 211" },
+  human: { label: "Люди", kanji: "人", color: "77, 140, 20" },
+  quincy: { label: "Квинси", kanji: "滅", color: "0, 137, 123" },
+  visored: { label: "Вайзарды", kanji: "仮", color: "219, 39, 119" }
 };
 
 // ================= ПЕРСОНАЖИ =================
@@ -1084,11 +1084,11 @@ grid.append(...cards.values());
 const chipList = [
   ['all', '全', 'Все', CHARACTERS.length],
   ...Object.entries(FACTIONS).map(([key, f]) =>
-    [key, f.kanji, f.label, CHARACTERS.filter((c) => c.faction === key).length])
+    [key, f.kanji, f.label, CHARACTERS.filter((c) => c.faction === key).length, f.color])
 ];
-chips.innerHTML = chipList.map(([key, kanji, label, count]) => `
+chips.innerHTML = chipList.map(([key, kanji, label, count, color]) => `
   <button type="button" class="chip" data-filter="${key}" aria-pressed="${key === 'all'}">
-    <span class="chip-kanji" lang="ja" aria-hidden="true">${kanji}</span>${label}
+    <span class="chip-kanji" lang="ja" aria-hidden="true"${color ? ` style="color: rgb(${color})"` : ''}>${kanji}</span>${label}
     <span class="chip-count">${count}</span>
   </button>`).join('');
 
