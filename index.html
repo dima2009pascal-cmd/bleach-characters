@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE%E8%AD%B7%E5%BB%B7%E5%8D%81%E4%B8%89%E9%9A%8A%E7%80%9E%E9%9C%8A%E5%BF%83&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE%E8%AD%B7%E5%BB%B7%E5%8D%81%E4%B8%89%E9%9A%8A%E7%80%9E%E9%9C%8A%E5%BF%83%E6%9C%88%E9%9B%A8%E5%BA%A7%E7%82%8E%E6%88%A6&display=swap">
 <style>
 /* ===== Цвета и шрифты ===== */
 :root {
@@ -182,6 +182,7 @@ button { cursor: pointer; }
   width: calc(100% + 64px);
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 30%);
   transform: skewX(8deg);
   filter: grayscale(1) contrast(1.15);
   transition: filter .3s;
@@ -222,6 +223,26 @@ button { cursor: pointer; }
   font: 800 1rem/1 var(--kanji);
 }
 .cast-item:first-child .cast-name { padding-left: 72px; }  /* первая полоса чуть уходит за край */
+.cast-item:last-child { flex-grow: 1.35; }  /* в последнем кадре двое, ему нужно больше места */
+.cast-item:last-child .cast-name { padding-right: 52px; }
+.cast-item:last-child img { width: calc(100% + 8px); }  /* правый край уходит за экран, туда картинку не растягиваем */
+/* рамка моментов в цвет разреза: красная на светлой теме, синяя на тёмной */
+.cast-item { --c: 229, 9, 20; --on-c: #fff; }
+:root[data-theme="dark"] .cast-item { --c: 56, 189, 248; --on-c: #000; }
+/* пока фото не загружено, вместо него большой иероглиф */
+.cast-item.no-photo { background: #141417; }
+.cast-item.no-photo img { display: none; }
+.cast-item.no-photo::before {
+  content: attr(data-kanji);
+  position: absolute;
+  inset: 0 0 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 clamp(2.5rem, 8vw, 7rem)/1 var(--kanji);
+  opacity: .35;
+  transform: skewX(8deg);
+}
 .cast-item:focus-visible { flex-grow: 1.8; }
 .cast-item:focus-visible img { filter: none; }
 
@@ -242,7 +263,7 @@ button { cursor: pointer; }
   .hero { --cast-h: 210px; }
   .cast { gap: 3px; width: calc(100% + 40px); }
   .cast-item { border-width: 2px 2px 0; }
-  .cast-item img { left: -18px; width: calc(100% + 36px); }
+  .cast-item img { left: -18px; width: calc(100% + 36px); object-position: var(--focus-sm, 50% 30%); }
   .cast-name { padding: 6px 20px; }
   .cast-item:first-child .cast-name { padding-left: 54px; }
   .hero-cut { filter: drop-shadow(0 0 4px var(--slash-glow)) drop-shadow(0 0 9px var(--slash-glow)); }
@@ -443,6 +464,19 @@ button { cursor: pointer; }
 .action[aria-pressed="true"] svg { fill: rgb(var(--c)); }
 .profile-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 2px solid #000; background: #fff; color: #000; font-size: 1.2rem; }
 
+/* ===== Окно момента из манги ===== */
+.moment { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; border: 3px solid var(--line); background: var(--paper); color: var(--ink); }
+.moment::backdrop { background: rgba(0, 0, 0, .85); }
+.moment-photo { display: grid; place-items: center; min-height: 240px; background: #000; }
+.moment-photo img { display: block; width: 100%; max-height: 64vh; max-height: 64dvh; object-fit: contain; }  /* кадр виден целиком */
+.moment-empty { color: #fff; font: 800 8rem/1 var(--kanji); opacity: .35; }
+.moment-text { padding: 18px 20px 14px; }
+.moment-where { margin: 0; color: var(--mute); font-size: .875rem; }
+.moment h2 { margin: 4px 0 10px; font: 700 clamp(1.5rem, 3.4vw, 2.25rem)/1.2 var(--display); }
+.moment-text p:not(.moment-where) { margin: 0; }
+.moment-actions { display: flex; gap: 8px; margin-top: 16px; }
+.moment-actions .action-grow { white-space: normal; }
+
 /* ===== Лепестки и кнопка «Наверх» ===== */
 .petals { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
 .petal { position: absolute; top: -20px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #ffd9e8, #ff8fbc); opacity: 0; animation: fall linear infinite; }
@@ -488,6 +522,7 @@ button { cursor: pointer; }
 }
 @media (max-width: 600px) {
   .hero { min-height: 76vh; }
+  .moment-photo img { max-height: calc(100vh - 350px); max-height: calc(100dvh - 350px); }  /* чтобы кнопки помещались на экране */
   .toolbar { padding: 10px 14px; }
   .toolbar-row { gap: 8px; }
   .toolbar select { max-width: 138px; padding-left: 8px; padding-right: 4px; }
@@ -577,6 +612,24 @@ button { cursor: pointer; }
 </main>
 
 <footer class="footer">Фанатский сайт о персонажах «Bleach». Манга и герои принадлежат Тайто Кубо.</footer>
+
+<dialog class="moment" id="moment" aria-labelledby="momentTitle">
+  <button type="button" class="profile-close" id="momentClose" aria-label="Закрыть" autofocus>✕</button>
+  <div class="moment-photo">
+    <span class="moment-empty" id="momentEmpty" lang="ja" aria-hidden="true"></span>
+    <img id="momentImg" alt="" hidden>
+  </div>
+  <div class="moment-text">
+    <p class="moment-where" id="momentWhere"></p>
+    <h2 id="momentTitle"></h2>
+    <p id="momentAbout"></p>
+    <div class="moment-actions">
+      <button type="button" class="action action-icon" id="momentPrev" aria-label="Предыдущий момент">‹</button>
+      <button type="button" class="action action-grow" id="momentHero"></button>
+      <button type="button" class="action action-icon" id="momentNext" aria-label="Следующий момент">›</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="profile" id="profile" aria-labelledby="profileName">
   <button type="button" class="profile-close" id="closeBtn" aria-label="Закрыть" autofocus>✕</button>
@@ -1383,28 +1436,118 @@ cards.forEach((card) => {
   });
 });
 
-/* ---------- Персонажи в шапке ---------- */
-// Кто стоит в шапке: id и где на картинке лицо (по горизонтали и по вертикали).
-// Хочешь других героев — меняй строки здесь.
-const HERO_CAST = [
-  ['aizen', '28% 40%'],
-  ['rukia', '34% 25%'],
-  ['ichigo', '41% 0%'],
-  ['byakuya', '45% 25%'],
-  ['ulquiorra', '47% 30%'],
+/* ---------- Моменты в шапке ---------- */
+// Фото лежат в images/ под именами moment1 … moment5 (jpg, png, jpeg или webp).
+// label — подпись на полосе, hero — чей профиль открывает кнопка в окне,
+// focus — какая точка картинки остаётся в кадре полосы (по горизонтали и вертикали),
+// focusSm — то же для телефона, где полосы узкие (если не указано, берётся focus).
+const MOMENTS = [
+  {
+    file: 'moment1', kanji: '月', label: 'Мугецу', focus: '50% 18%', hero: 'ichigo',
+    title: 'Последняя Гэцуга Тэнсё', where: 'Финальная битва с Айзеном · глава 420',
+    text: 'Ичиго принимает последнюю форму Гэцуги, сам становясь ею. Удар «Мугецу» побеждает Айзена, но стоит Ичиго всех его сил шинигами.',
+  },
+  {
+    file: 'moment2', kanji: '雨', label: 'Под дождём', focus: '42% 10%', focusSm: '75% 10%', hero: 'ichigo',
+    title: '«Спаси Общество душ»', where: 'Тысячелетняя кровавая война · глава 512',
+    text: 'Вырвавшись из тюрьмы квинси, Ичиго добирается до Общества душ, где капитаны уже разбиты. Тяжело раненный Бьякуя, забыв о гордости, просит его спасти Общество душ.',
+  },
+  {
+    file: 'moment3', kanji: '座', label: 'Айзен в кресле', focus: '50% 28%', hero: 'aizen',
+    title: 'Айзену не нужно вставать', where: 'Тысячелетняя кровавая война · глава 622',
+    text: 'Шунсуй Кераку выпускает Айзена из Мукэна, но снимает лишь часть печатей. Даже прикованный к креслу, тот обрушивает «Курохицуги», хадо № 90.',
+  },
+  {
+    file: 'moment4', kanji: '炎', label: 'Рюдзин Дзякка', focus: '47% 25%', hero: 'yamamoto',
+    title: 'Пламя командующего', where: 'Генрюсай Ямамото и его занпакто',
+    text: 'Ямамото выходит из огненного кольца с клинком в руке. Его «Рюдзин Дзякка» — сильнейший огненный занпакто в Обществе душ, способный испепелить всё на своём пути.',
+  },
+  {
+    file: 'moment5', kanji: '戦', label: 'Против Яхве', focus: '70% 22%', focusSm: '92% 22%', hero: 'yhwach',
+    title: 'Айзен против Яхве', where: 'Тысячелетняя кровавая война · финальная битва',
+    text: 'Бывший предатель выступает против короля квинси на одной стороне с шинигами. Его внезапная атака становится частью схватки, которую завершает удар Ичиго.',
+  },
 ];
+const PHOTO_TYPES = ['jpg', 'png', 'jpeg', 'webp'];
+
+// Пробует расширения по очереди и возвращает адрес найденного фото (или null)
+function findPhoto(file, i = 0) {
+  if (i === PHOTO_TYPES.length) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const probe = new Image();
+    probe.onload = () => resolve(probe.src);
+    probe.onerror = () => resolve(findPhoto(file, i + 1));
+    probe.src = `${SITE}images/${file}.${PHOTO_TYPES[i]}`;
+  });
+}
+
 const cast = $('#cast');
-cast.innerHTML = HERO_CAST.filter(([id]) => byId.has(id)).map(([id, focus], i) => {
-  const c = byId.get(id);
-  return `
-    <button type="button" class="cast-item" data-open="${id}" aria-label="${c.name}" style="--i:${i}; --c:${c.color}; --on-c:${textOn(c.color)}">
-      <img src="${photo(c)}" alt="" style="object-position:${focus}">
-      <span class="cast-name"><b lang="ja" aria-hidden="true">${FACTIONS[c.faction].kanji}</b><span>${c.title || c.short || c.name}</span></span>
-    </button>`;
-}).join('');
+cast.innerHTML = MOMENTS.map((m, i) => `
+  <button type="button" class="cast-item" data-moment="${i}" data-kanji="${m.kanji}" aria-label="${m.title}" style="--i:${i}">
+    <img alt="" style="--focus:${m.focus}; --focus-sm:${m.focusSm || m.focus}">
+    <span class="cast-name"><b lang="ja" aria-hidden="true">${m.kanji}</b><span>${m.label}</span></span>
+  </button>`).join('');
+
+MOMENTS.forEach((m, i) => {
+  const item = cast.children[i];
+  m.photo = findPhoto(m.file);
+  m.photo.then((src) => {
+    if (src) item.querySelector('img').src = src;
+    else item.classList.add('no-photo');
+  });
+});
+
+const momentBox = $('#moment');
+let momentIndex = 0;
+
+function openMoment(index) {
+  momentIndex = (index + MOMENTS.length) % MOMENTS.length;
+  const m = MOMENTS[momentIndex];
+  const img = $('#momentImg');
+  const empty = $('#momentEmpty');
+  img.removeAttribute('src');
+  img.hidden = true;
+  empty.hidden = false;
+  empty.textContent = m.kanji;
+  m.photo.then((src) => {
+    if (!src || MOMENTS[momentIndex] !== m) return;
+    img.src = src;
+    img.alt = m.title;
+    img.hidden = false;
+    empty.hidden = true;
+  });
+  $('#momentWhere').textContent = m.where;
+  $('#momentTitle').textContent = m.title;
+  $('#momentAbout').textContent = m.text;
+  const hero = byId.get(m.hero);
+  $('#momentHero').hidden = !hero;
+  if (hero) $('#momentHero').textContent = `Профиль: ${hero.title || hero.name}`;
+  if (!momentBox.open) momentBox.showModal();
+  momentBox.scrollTop = 0;
+  document.documentElement.classList.add('locked');
+}
+
 cast.addEventListener('click', (event) => {
-  const item = event.target.closest('[data-open]');
-  if (item) openProfile(item.dataset.open);
+  const item = event.target.closest('[data-moment]');
+  if (item) openMoment(Number(item.dataset.moment));
+});
+$('#momentClose').addEventListener('click', () => momentBox.close());
+$('#momentPrev').addEventListener('click', () => openMoment(momentIndex - 1));
+$('#momentNext').addEventListener('click', () => openMoment(momentIndex + 1));
+$('#momentHero').addEventListener('click', () => {
+  const id = MOMENTS[momentIndex].hero;
+  momentBox.close();
+  openProfile(id);
+});
+momentBox.addEventListener('click', (event) => {
+  if (event.target === momentBox) momentBox.close(); // клик по затемнению
+});
+momentBox.addEventListener('close', () => {
+  if (!dialog.open) document.documentElement.classList.remove('locked');
+});
+momentBox.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') openMoment(momentIndex - 1);
+  if (event.key === 'ArrowRight') openMoment(momentIndex + 1);
 });
 </script>
 </body>
