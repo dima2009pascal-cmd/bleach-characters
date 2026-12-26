@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE%E8%AD%B7%E5%BB%B7%E5%8D%81%E4%B8%89%E9%9A%8A%E7%80%9E%E9%9C%8A&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%85%A8%E6%AD%BB%E8%BF%BD%E8%99%9A%E4%BA%BA%E6%BB%85%E4%BB%AE%E8%AD%B7%E5%BB%B7%E5%8D%81%E4%B8%89%E9%9A%8A%E7%80%9E%E9%9C%8A%E5%BF%83&display=swap">
 <style>
 /* ===== Цвета и шрифты ===== */
 :root {
@@ -326,6 +326,40 @@ button { cursor: pointer; }
 .slash path { stroke: var(--slash-edge); stroke-width: 3px; vector-effect: non-scaling-stroke; }
 .slash path + path { fill: var(--slash-trail); stroke: none; }
 
+/* ===== Фон: мазки туши и иероглиф фракции ===== */
+.stage { overflow: clip; }
+.backdrop {
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M34 541 L39 507 L47 476 L54 444 L64 415 L74 386 L84 358 L96 332 L108 306 L122 282 L135 258 L149 236 L165 215 L181 195 L195 174' stroke-width='17.0'/%3E%3Cpath d='M48 543 L54 510 L61 479 L68 448 L76 418 L87 391 L95 363 L108 337 L119 312 L131 287 L145 264 L159 242 L174 221 L188 200 L204 181' stroke-width='17.0'/%3E%3Cpath d='M62 545 L67 512 L73 481 L79 451 L87 422 L97 394 L108 368 L118 342 L129 317 L142 293 L155 270 L168 248 L183 227 L197 207 L211 186' stroke-width='17.0'/%3E%3Cpath d='M76 546 L80 515 L87 484 L93 455 L100 426 L110 399 L118 372 L129 347 L141 322 L151 298 L165 276 L177 253 L192 233 L206 213 L220 193' stroke-width='17.0'/%3E%3Cpath d='M90 548 L93 517 L100 487 L106 458 L113 430 L121 403 L131 377 L141 352 L151 327 L163 304 L173 281 L187 260 L200 239 L215 219 L228 199' stroke-width='17.0'/%3E%3Cpath d='M45 521 L53 477 L64 436 L76 396 L92 359 L107 323 L124 289 L143 257 L164 228 L183 198 L204 172 L226 146 L249 122 L271 99 L293 78' stroke-width='1.6'/%3E%3Cpath d='M46 519 L51 481 L60 446 L71 412 L82 379 L96 348 L110 319 L124 290 L139 262 L156 237 L173 212 L191 189 L209 167 L227 145 L245 124' stroke-width='6.4'/%3E%3Cpath d='M81 501 L87 474 L93 447 L99 422 L107 397 L115 373 L126 350 L134 327 L145 306 L156 285 L168 265 L180 245 L192 226 L205 208 L218 190' stroke-width='6.4'/%3E%3Cpath d='M28 521 L33 489 L40 459 L49 430 L58 402 L67 375 L80 350 L91 325 L102 300 L115 277 L128 254 L142 233 L156 213 L171 193 L187 175' stroke-width='6.3'/%3E%3Cpath d='M27 554 L37 499 L49 448 L65 400 L83 355 L103 312 L124 272 L147 234 L171 199 L197 167 L224 137 L250 108 L278 82 L304 56 L330 33' stroke-width='4.4'/%3E%3Cpath d='M103 479 L113 440 L122 402 L136 367 L150 333 L164 301 L181 270 L199 242 L218 214 L238 188 L259 163 L278 138 L300 116 L320 94 L341 73' stroke-width='5.9'/%3E%3Cpath d='M49 538 L56 502 L65 468 L73 434 L82 402 L94 372 L106 343 L118 314 L133 288 L148 263 L164 238 L180 215 L196 192 L212 170 L230 150' stroke-width='2.6'/%3E%3Cpath d='M56 485 L69 440 L82 397 L96 356 L114 318 L133 282 L155 248 L176 216 L197 185 L221 158 L245 131 L268 106 L292 81 L316 59 L339 37' stroke-width='3.7'/%3E%3Cpath d='M33 464 L43 425 L56 389 L70 354 L84 320 L100 288 L118 259 L136 230 L156 204 L175 178 L195 154 L215 130 L238 110 L257 88 L278 68' stroke-width='4.4'/%3E%3Cpath d='M81 481 L89 448 L98 417 L107 387 L119 358 L130 330 L143 304 L158 279 L171 254 L187 231 L203 209 L219 187 L235 166 L252 146 L269 127' stroke-width='6.5'/%3E%3Cpath d='M88 553 L95 511 L102 471 L112 433 L123 396 L136 362 L150 328 L166 297 L182 267 L200 238 L218 211 L237 185 L257 160 L277 137 L299 115' stroke-width='2.9'/%3E%3Cpath d='M91 485 L102 443 L113 403 L126 365 L141 329 L159 295 L176 262 L196 231 L216 202 L238 175 L260 149 L283 124 L304 99 L327 78 L349 56' stroke-width='2.9'/%3E%3Cpath d='M42 474 L53 429 L68 386 L85 346 L103 308 L122 271 L143 238 L165 206 L188 176 L211 148 L235 122 L260 97 L284 73 L309 51 L332 30' stroke-width='2.7'/%3E%3Cpath d='M18 522 L30 478 L41 435 L54 395 L67 356 L84 320 L102 286 L122 254 L142 223 L162 194 L184 167 L208 142 L230 118 L252 94 L274 72' stroke-width='4.3'/%3E%3Cpath d='M105 515 L114 475 L122 437 L132 401 L146 367 L159 334 L175 303 L189 273 L208 245 L224 217 L245 192 L263 167 L283 143 L303 121 L324 99' stroke-width='2.0'/%3E%3Cpath d='M39 545 L46 501 L55 459 L67 420 L80 382 L95 346 L112 313 L128 280 L147 250 L165 221 L186 193 L205 167 L227 143 L248 119 L271 98' stroke-width='2.8'/%3E%3Cpath d='M66 543 L74 503 L82 463 L92 426 L104 391 L116 357 L131 325 L146 295 L163 266 L179 238 L198 212 L217 187 L236 162 L255 139 L275 117' stroke-width='6.6'/%3E%3Cpath d='M19 542 L25 508 L32 474 L42 443 L52 412 L62 382 L73 353 L85 326 L98 299 L112 274 L126 250 L142 227 L157 205 L175 185 L191 165' stroke-width='5.6'/%3E%3Cpath d='M67 538 L75 488 L87 440 L101 396 L117 354 L135 314 L155 277 L176 241 L199 208 L222 177 L247 148 L271 120 L296 94 L322 70 L346 46' stroke-width='3.2'/%3E%3Cpath d='M75 513 L84 471 L94 430 L106 391 L121 355 L135 320 L153 288 L171 257 L189 226 L211 199 L231 173 L252 147 L274 123 L296 100 L316 77' stroke-width='5.1'/%3E%3Cpath d='M70 514 L78 470 L90 427 L103 387 L118 349 L134 312 L151 278 L171 246 L192 215 L213 186 L236 160 L258 133 L281 109 L304 86 L327 64' stroke-width='5.9'/%3E%3Cpath d='M59 560 L66 510 L77 463 L88 418 L104 376 L119 336 L137 299 L157 264 L179 231 L200 199 L224 170 L248 143 L272 116 L296 91 L320 67' stroke-width='5.6'/%3E%3Cpath d='M87 494 L95 457 L105 421 L117 388 L129 355 L143 324 L157 294 L173 266 L190 239 L208 214 L226 190 L244 166 L263 143 L282 122 L302 101' stroke-width='5.0'/%3E%3Cpath d='M59 549 L67 498 L76 450 L91 405 L107 363 L125 323 L144 285 L164 249 L186 216 L211 186 L234 155 L259 128 L283 101 L309 76 L334 54' stroke-width='2.6'/%3E%3Cpath d='M39 480 L48 443 L60 408 L72 374 L84 342 L99 311 L115 282 L131 255 L148 228 L166 203 L185 179 L203 156 L223 135 L241 113 L262 95' stroke-width='6.4'/%3E%3Cpath d='M94 553 L100 504 L110 457 L122 413 L137 372 L153 333 L170 296 L190 261 L211 228 L232 196 L255 167 L280 140 L303 112 L329 88 L351 63' stroke-width='5.4'/%3E%3Cpath d='M46 510 L53 477 L61 446 L69 415 L80 386 L91 359 L102 331 L115 306 L127 280 L143 257 L157 234 L172 213 L188 192 L203 171 L219 151' stroke-width='3.6'/%3E%3Cpath d='M101 553 L108 514 L115 476 L122 440 L133 405 L144 372 L157 341 L170 311 L185 282 L201 254 L218 228 L237 204 L254 179 L272 156 L292 134' stroke-width='3.4'/%3E%3Cpath d='M111 526 L116 497 L121 468 L128 440 L136 413 L145 388 L155 363 L164 339 L174 316 L186 293 L198 272 L210 251 L223 230 L236 210 L250 191' stroke-width='2.6'/%3E%3Cpath d='M107 554 L110 514 L117 476 L126 439 L136 404 L148 371 L162 340 L176 310 L191 281 L206 252 L223 225 L242 201 L261 177 L279 153 L298 131' stroke-width='5.0'/%3E%3Cpath d='M19 517 L31 466 L43 418 L59 373 L77 331 L98 291 L120 254 L144 220 L168 187 L193 156 L218 128 L244 101 L270 76 L295 51 L321 30' stroke-width='6.0'/%3E%3Cpath d='M49 472 L60 434 L72 398 L85 364 L99 330 L114 299 L132 269 L149 241 L167 214 L186 188 L206 164 L225 140 L246 119 L267 98 L288 79' stroke-width='3.2'/%3E%3Cpath d='M85 484 L95 450 L103 418 L113 387 L124 357 L137 329 L151 302 L164 276 L179 251 L195 227 L212 205 L227 182 L244 160 L262 141 L279 121' stroke-width='2.8'/%3E%3Cpath d='M80 544 L86 497 L98 454 L108 411 L123 372 L137 334 L155 299 L174 266 L193 234 L216 204 L236 175 L258 148 L281 122 L304 98 L328 75' stroke-width='5.6'/%3E%3Cpath d='M105 552 L108 514 L114 478 L122 443 L133 410 L144 379 L156 349 L169 320 L183 292 L198 266 L213 239 L229 215 L247 192 L264 169 L281 147' stroke-width='2.7'/%3E%3Cpath d='M79 528 L85 491 L94 456 L103 423 L115 392 L124 361 L139 332 L151 303 L165 277 L182 252 L198 227 L213 203 L230 180 L248 159 L266 138' stroke-width='3.3'/%3E%3Cpath d='M101 547 L107 511 L114 476 L122 442 L130 409 L140 378 L152 348 L167 321 L179 293 L194 267 L210 242 L225 217 L242 194 L260 173 L277 151' stroke-width='6.4'/%3E%3Cpath d='M47 491 L57 458 L66 426 L76 395 L88 366 L98 337 L111 310 L126 284 L141 260 L157 236 L171 212 L187 190 L204 170 L221 150 L239 131' stroke-width='3.0'/%3E%3Cpath d='M44 482 L54 441 L66 401 L80 364 L96 328 L113 295 L130 263 L149 233 L170 205 L190 177 L211 152 L233 127 L255 105 L277 83 L300 64' stroke-width='6.0'/%3E%3Cpath d='M108 480 L115 452 L123 425 L131 399 L139 374 L149 350 L160 327 L171 304 L183 282 L195 261 L207 241 L219 220 L234 202 L247 183 L261 166' stroke-width='2.0'/%3E%3Cpath d='M58 491 L65 461 L75 432 L83 403 L92 376 L103 350 L116 325 L127 301 L139 277 L154 255 L167 233 L182 213 L195 192 L211 173 L227 155' stroke-width='2.9'/%3E%3Cpath d='M103 485 L109 460 L116 437 L122 414 L130 392 L137 370 L146 350 L154 329 L163 309 L174 291 L185 272 L194 253 L206 236 L218 219 L229 202' stroke-width='3.1'/%3E%3Cpath d='M49 545 L55 509 L62 474 L70 440 L80 409 L92 378 L103 348 L116 320 L130 293 L146 268 L160 243 L175 218 L192 196 L209 175 L227 154' stroke-width='2.9'/%3E%3Cpath d='M74 553 L79 518 L85 485 L94 453 L101 421 L111 392 L121 363 L133 336 L147 310 L160 285 L173 260 L187 236 L204 215 L218 193 L234 172' stroke-width='5.3'/%3E%3Cpath d='M103 527 L110 484 L119 442 L130 403 L144 366 L160 331 L176 297 L192 265 L212 235 L232 206 L253 178 L273 152 L295 127 L317 103 L340 81' stroke-width='3.7'/%3E%3Cpath d='M30 509 L40 462 L55 419 L69 377 L85 338 L102 300 L123 266 L143 233 L166 203 L188 173 L212 146 L234 119 L259 96 L282 72 L306 50' stroke-width='6.8'/%3E%3C/g%3E%3Ccircle cx='319' cy='471' r='2.1'/%3E%3Ccircle cx='112' cy='248' r='3.3'/%3E%3Ccircle cx='167' cy='104' r='2.4'/%3E%3Ccircle cx='279' cy='507' r='1.6'/%3E%3Ccircle cx='226' cy='434' r='1.6'/%3E%3Ccircle cx='317' cy='101' r='3.6'/%3E%3Ccircle cx='222' cy='366' r='2.6'/%3E%3Ccircle cx='179' cy='343' r='3.0'/%3E%3Ccircle cx='257' cy='272' r='3.0'/%3E%3Ccircle cx='48' cy='362' r='3.2'/%3E%3Ccircle cx='118' cy='437' r='4.2'/%3E%3Ccircle cx='191' cy='133' r='3.2'/%3E%3Ccircle cx='75' cy='107' r='3.0'/%3E%3Ccircle cx='70' cy='270' r='3.3'/%3E%3C/svg%3E");
+  position: sticky;
+  top: 0;
+  z-index: -2;
+  height: 80vh;
+  margin-bottom: -80vh;
+  pointer-events: none;
+}
+.brush {
+  position: absolute;
+  width: min(70vw, 560px);
+  height: 80vh;
+  background: var(--ink);
+  opacity: .07;
+  -webkit-mask: var(--brush) center / contain no-repeat;
+  mask: var(--brush) center / contain no-repeat;
+}
+.brush-left { left: -80px; top: 0; }
+.brush-right { right: -80px; bottom: 0; transform: rotate(180deg); }
+.backdrop-kanji {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 min(85vw, 66vh)/1 var(--kanji);
+  color: var(--ink);
+  opacity: .08;
+}
+:root[data-theme="dark"] .brush { opacity: .11; }
+:root[data-theme="dark"] .backdrop-kanji { opacity: .13; }
+
 /* ===== Карточки ===== */
 .grid {
   display: grid;
@@ -524,6 +558,11 @@ button { cursor: pointer; }
     </div>
   </div>
   <div class="stage" id="stage">
+  <div class="backdrop" aria-hidden="true">
+    <i class="brush brush-left"></i>
+    <i class="brush brush-right"></i>
+    <span class="backdrop-kanji" id="backdropKanji" lang="ja">全</span>
+  </div>
   <svg class="slash" id="slash" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
     <path d="M20 0C240 130 240 470 20 600C150 440 150 160 20 0Z"/>
     <path d="M10 90C130 200 130 400 10 510C85 390 85 210 10 90Z" opacity=".45"/>
@@ -1116,13 +1155,25 @@ function playSlash() {
   });
 }
 
+// Большой иероглиф за карточками меняется вместе с фильтром
+function showKanji(filter) {
+  const chip = chipList.find(([key]) => key === filter);
+  const kanji = $('#backdropKanji');
+  kanji.textContent = chip ? chip[1] : '心'; // 心 — для избранного
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  kanji.animate([{ opacity: 0, transform: 'scale(1.2)', offset: 0 }], { duration: 600, easing: 'ease-out' });
+}
+
 function setFilter(filter) {
   const changed = state.filter !== filter;
   state.filter = filter;
   document.querySelectorAll('[data-filter]').forEach((chip) =>
     chip.setAttribute('aria-pressed', chip.dataset.filter === filter));
   update();
-  if (changed) playSlash();
+  if (changed) {
+    playSlash();
+    showKanji(filter);
+  }
 }
 
 /* ---------- Избранное ---------- */
